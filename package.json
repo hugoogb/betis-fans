@@ -16,7 +16,8 @@
     "format": "prettier --write app db import lib tests \"data/*.json\" \"*.{ts,mjs,json}\"",
     "format:check": "prettier --check app db import lib tests \"data/*.json\" \"*.{ts,mjs,json}\"",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx --env-file-if-exists=.env db/migrate.ts"
+    "db:migrate": "tsx --env-file-if-exists=.env db/migrate.ts",
+    "db:import": "tsx --env-file-if-exists=.env import/run.ts"
   },
   "dependencies": {
     "drizzle-orm": "0.45.4",

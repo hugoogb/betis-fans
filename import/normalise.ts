@@ -1,6 +1,6 @@
 import { seasonLabel } from './files'
 import { personId, teamId, venueId, type Names } from './names'
-import type { CompetitionId, RawDetail, RawMatch, Score, SourceFile } from './types'
+import type { CompetitionId, RawDetail, RawEvent, RawMatch, Score, Side, SourceFile } from './types'
 
 export type Phase =
   'league' | 'qualifying' | 'group' | 'playoff' | 'r1' | 'r2' | 'r3' | 'r16' | 'qf' | 'sf' | 'final'
@@ -37,7 +37,7 @@ export type FinalMatch = {
   sourceRef: string
 }
 
-const BETIS = 'betis'
+export const BETIS = 'betis'
 const LEAGUE_ROUND = /^(?:Matchday|Regular Season -) (\d+)$/
 const CUP_ROUNDS: [RegExp, Phase][] = [
   [/^(?:Group|Gruppe)\b/, 'group'],
@@ -52,7 +52,8 @@ const CUP_ROUNDS: [RegExp, Phase][] = [
   [/^Final$/, 'final'],
 ]
 
-const isLeague = (file: SourceFile) => file.competition === 'liga' || file.competition === 'segunda'
+export const isLeague = ({ competition }: { competition: CompetitionId }) =>
+  competition === 'liga' || competition === 'segunda'
 
 export function phaseOf(round: string, file: SourceFile): Phase {
   if (file.qualifying) return 'qualifying'
@@ -63,10 +64,13 @@ export function phaseOf(round: string, file: SourceFile): Phase {
   return phase
 }
 
-function betisPlayers({ detail }: RawMatch, side: 'home' | 'away'): string[] {
+// Un gol en propia puerta está en la lista del rival de quien lo marca.
+export const isAuthorFrom = (side: Side, event: RawEvent) =>
+  (event.kind === 'own_goal') !== (event.side === side)
+
+function betisPlayers({ detail }: RawMatch, side: Side): string[] {
   if (!detail) return []
-  // Un gol en propia puerta está en la lista del rival de quien lo marca.
-  const own = detail.events.filter((e) => (e.kind === 'own_goal') !== (e.side === side))
+  const own = detail.events.filter((event) => isAuthorFrom(side, event))
   return [...detail[side], ...own].map((x) => x.name)
 }
 

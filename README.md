@@ -13,5 +13,22 @@ pnpm install
 pnpm dev
 ```
 
+### Database
+
+Needs Docker. The local Postgres 17 listens on port 5447.
+
+```bash
+cp .env.example .env
+docker compose -f docker/docker-compose.yml up -d
+pnpm db:migrate
+pnpm db:import
+```
+
+`pnpm db:import` loads the match archive from `data/`. It can be run again at any time: it updates what changed
+and never deletes matches. The match files in `data/openfootball/` come from
+[openfootball](https://github.com/openfootball) and are public domain (CC0).
+
+### Checks
+
 Before a commit: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`. Tests need neither Docker nor
 the network.
