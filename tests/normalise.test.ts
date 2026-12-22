@@ -119,6 +119,17 @@ test('los nombres desconocidos salen todos en un solo error', () => {
   )
 })
 
+test('un archivo de copa sin partidos del Betis falla con su nombre', () => {
+  const renamed = raw
+    .find((r) => r.file === cup)!
+    .matches.map((m) => ({
+      ...m,
+      home: m.home.replace('Real Betis', 'Betis Sevilla'),
+      away: m.away.replace('Real Betis', 'Betis Sevilla'),
+    }))
+  expect(() => normalise([{ file: cup, matches: renamed }], NAMES, [])).toThrow(cup.path)
+})
+
 test('solo se exige conocer a los jugadores del Betis', () => {
   const event = { minute: 5, added: null, name: 'Rival NUEVO' }
   const withEvent = (side: 'home' | 'away', kind: 'own_goal' | 'yellow') => ({

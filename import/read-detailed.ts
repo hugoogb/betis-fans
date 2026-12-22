@@ -155,7 +155,7 @@ function readBlock(block: Block, range: SeasonRange, file: string): RawMatch {
 }
 
 export function readDetailed(text: string, file: string): RawMatch[] {
-  const range = seasonRange(text)
+  const range = seasonRange(text, file)
   return splitBlocks(text).map((block) => {
     try {
       return readBlock(block, range, file)

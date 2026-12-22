@@ -175,6 +175,13 @@ export function normalise(
       : matches.filter((m) => [m.home, m.away].some((team) => teamId(names, team) === BETIS)),
   }))
 
+  // Cada archivo está en la lista porque juega el Betis: si no sale, ha cambiado su nombre.
+  const without = wanted.filter(({ matches }) => matches.length === 0)
+  if (without.length) {
+    const paths = without.map(({ file }) => file.path)
+    throw new Error(`Archivos sin partidos del Betis:\n${paths.join('\n')}`)
+  }
+
   const missing = missingNames(
     wanted.flatMap(({ matches }) => matches),
     names,

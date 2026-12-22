@@ -30,7 +30,7 @@ export function readTeams(content: string): Teams | null {
 }
 
 export function readResults(text: string, file: string): RawMatch[] {
-  const range = seasonRange(text)
+  const range = seasonRange(text, file)
   const matches: RawMatch[] = []
   let round = ''
   let date = ''

@@ -128,3 +128,7 @@ test.each([
 ])('falla con %s y dice dónde', (_, text) => {
   expect(() => readDetailed(text, 'x.txt')).toThrow('x.txt:5')
 })
+
+test('un archivo vacío dice cuál es', () => {
+  expect(() => readDetailed('', 'x.txt')).toThrow('x.txt')
+})

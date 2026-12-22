@@ -96,3 +96,10 @@ test('la lista de archivos existe y está completa', () => {
     'espana/2025-26/1-liga-full.txt',
   ])
 })
+
+test.each([
+  ['vacío', ''],
+  ['sin fechas de temporada', header.replace('# Date', '# Fecha')],
+])('un archivo %s dice cuál es', (_, text) => {
+  expect(() => readResults(text, 'x.txt')).toThrow('x.txt')
+})

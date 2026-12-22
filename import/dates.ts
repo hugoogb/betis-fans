@@ -7,9 +7,9 @@ export type SeasonRange = { from: Date; to: Date }
 const utcDate = (year: number, month: string, day: number) =>
   new Date(Date.UTC(year, MONTHS.indexOf(month), day))
 
-export function seasonRange(fileText: string): SeasonRange {
+export function seasonRange(fileText: string, file: string): SeasonRange {
   const found = RANGE.exec(fileText)
-  if (!found) throw new Error('El archivo no trae las fechas de la temporada')
+  if (!found) throw new Error(`${file}: no trae las fechas de la temporada`)
   const [, fromMonth, fromDay, fromYear, toMonth, toDay, toYear] = found
   return {
     from: utcDate(Number(fromYear ?? toYear), fromMonth, Number(fromDay)),
