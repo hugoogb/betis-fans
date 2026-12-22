@@ -1,0 +1,16 @@
+[
+  {
+    "match": "2021-22-copa-final-betis-valencia",
+    "field": "neutral",
+    "value": true,
+    "sourceUrl": "https://en.wikipedia.org/wiki/2022_Copa_del_Rey_final",
+    "recordedOn": "2026-12-22"
+  },
+  {
+    "match": "2024-25-conference-league-final-betis-chelsea",
+    "field": "neutral",
+    "value": true,
+    "sourceUrl": "https://en.wikipedia.org/wiki/2025_UEFA_Conference_League_final",
+    "recordedOn": "2026-12-22"
+  }
+]

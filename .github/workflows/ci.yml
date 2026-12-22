@@ -1,0 +1,40 @@
+name: CI
+on: pull_request
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: betisfans
+          POSTGRES_USER: betisfans
+          POSTGRES_PASSWORD: betisfans_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U betisfans"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Migrar e importar dos veces en Postgres 17
+        env:
+          DATABASE_URL: postgresql://betisfans:betisfans_ci@127.0.0.1:5432/betisfans
+        run: |
+          pnpm db:migrate
+          pnpm db:import
+          pnpm db:import
+      - run: pnpm build

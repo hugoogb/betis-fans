@@ -1,0 +1,464 @@
+[
+  {
+    "id": "betis",
+    "name": "Betis",
+    "country": "ESP",
+    "printed": ["Real Betis", "Real Betis Balompié"]
+  },
+  {
+    "id": "alaves",
+    "name": "Alavés",
+    "country": "ESP",
+    "printed": ["CD Alavés", "Deportivo Alavés"]
+  },
+  {
+    "id": "albacete",
+    "name": "Albacete",
+    "country": "ESP",
+    "printed": ["Albacete"]
+  },
+  {
+    "id": "alcorcon",
+    "name": "Alcorcón",
+    "country": "ESP",
+    "printed": ["AD Alcorcón"]
+  },
+  {
+    "id": "alicante",
+    "name": "Alicante",
+    "country": "ESP",
+    "printed": ["CFI Alicante"]
+  },
+  {
+    "id": "almeria",
+    "name": "Almería",
+    "country": "ESP",
+    "printed": ["UD Almería"]
+  },
+  {
+    "id": "athletic",
+    "name": "Athletic",
+    "country": "ESP",
+    "printed": ["Athletic Club", "Athletic Bilbao"]
+  },
+  {
+    "id": "atletico",
+    "name": "Atlético",
+    "country": "ESP",
+    "printed": ["Atlético Madrid", "Atlético de Madrid", "Club Atlético de Madrid"]
+  },
+  {
+    "id": "barcelona",
+    "name": "Barcelona",
+    "country": "ESP",
+    "printed": ["FC Barcelona", "Barcelona"]
+  },
+  {
+    "id": "barcelona-b",
+    "name": "Barcelona B",
+    "country": "ESP",
+    "printed": ["FC Barcelona B"]
+  },
+  {
+    "id": "cadiz",
+    "name": "Cádiz",
+    "country": "ESP",
+    "printed": ["Cádiz CF"]
+  },
+  {
+    "id": "celta",
+    "name": "Celta",
+    "country": "ESP",
+    "printed": ["RC Celta", "RC Celta de Vigo"]
+  },
+  {
+    "id": "deportivo",
+    "name": "Deportivo",
+    "country": "ESP",
+    "printed": ["Deportivo La Coruña"]
+  },
+  {
+    "id": "eibar",
+    "name": "Eibar",
+    "country": "ESP",
+    "printed": ["SD Eibar"]
+  },
+  {
+    "id": "elche",
+    "name": "Elche",
+    "country": "ESP",
+    "printed": ["Elche CF"]
+  },
+  {
+    "id": "espanyol",
+    "name": "Espanyol",
+    "country": "ESP",
+    "printed": ["Espanyol Barcelona", "RCD Espanyol", "RCD Espanyol de Barcelona"]
+  },
+  {
+    "id": "getafe",
+    "name": "Getafe",
+    "country": "ESP",
+    "printed": ["Getafe CF"]
+  },
+  {
+    "id": "gevora",
+    "name": "Gévora",
+    "country": "ESP",
+    "printed": ["CD Gévora"]
+  },
+  {
+    "id": "girona",
+    "name": "Girona",
+    "country": "ESP",
+    "printed": ["Girona FC"]
+  },
+  {
+    "id": "granada",
+    "name": "Granada",
+    "country": "ESP",
+    "printed": ["Granada CF"]
+  },
+  {
+    "id": "hernan-cortes",
+    "name": "Hernán Cortés",
+    "country": "ESP",
+    "printed": ["CD Hernán Cortés"]
+  },
+  {
+    "id": "huesca",
+    "name": "Huesca",
+    "country": "ESP",
+    "printed": ["SD Huesca"]
+  },
+  {
+    "id": "ibiza",
+    "name": "CD Ibiza",
+    "country": "ESP",
+    "printed": ["CD Ibiza"]
+  },
+  {
+    "id": "las-palmas",
+    "name": "Las Palmas",
+    "country": "ESP",
+    "printed": ["UD Las Palmas"]
+  },
+  {
+    "id": "leganes",
+    "name": "Leganés",
+    "country": "ESP",
+    "printed": ["CD Leganés"]
+  },
+  {
+    "id": "levante",
+    "name": "Levante",
+    "country": "ESP",
+    "printed": ["Levante UD"]
+  },
+  {
+    "id": "llagostera",
+    "name": "Llagostera",
+    "country": "ESP",
+    "printed": ["UE Llagostera"]
+  },
+  {
+    "id": "lugo",
+    "name": "Lugo",
+    "country": "ESP",
+    "printed": ["CD Lugo"]
+  },
+  {
+    "id": "malaga",
+    "name": "Málaga",
+    "country": "ESP",
+    "printed": ["Málaga CF"]
+  },
+  {
+    "id": "mallorca",
+    "name": "Mallorca",
+    "country": "ESP",
+    "printed": ["RCD Mallorca"]
+  },
+  {
+    "id": "mirandes",
+    "name": "Mirandés",
+    "country": "ESP",
+    "printed": ["CD Mirandés"]
+  },
+  {
+    "id": "mutilvera",
+    "name": "Mutilvera",
+    "country": "ESP",
+    "printed": ["UD Mutilvera"]
+  },
+  {
+    "id": "numancia",
+    "name": "Numancia",
+    "country": "ESP",
+    "printed": ["CD Numancia"]
+  },
+  {
+    "id": "osasuna",
+    "name": "Osasuna",
+    "country": "ESP",
+    "printed": ["CA Osasuna"]
+  },
+  {
+    "id": "oviedo",
+    "name": "Oviedo",
+    "country": "ESP",
+    "printed": ["Real Oviedo"]
+  },
+  {
+    "id": "ponferradina",
+    "name": "Ponferradina",
+    "country": "ESP",
+    "printed": ["SD Ponferradina"]
+  },
+  {
+    "id": "racing",
+    "name": "Racing",
+    "country": "ESP",
+    "printed": ["Racing Santander"]
+  },
+  {
+    "id": "rayo",
+    "name": "Rayo Vallecano",
+    "country": "ESP",
+    "printed": ["Rayo Vallecano", "Rayo Vallecano de Madrid"]
+  },
+  {
+    "id": "real-madrid",
+    "name": "Real Madrid",
+    "country": "ESP",
+    "printed": ["Real Madrid", "Real Madrid CF", "Real Madrid C.F."]
+  },
+  {
+    "id": "real-sociedad",
+    "name": "Real Sociedad",
+    "country": "ESP",
+    "printed": ["Real Sociedad", "Real Sociedad de Fútbol"]
+  },
+  {
+    "id": "recreativo",
+    "name": "Recreativo",
+    "country": "ESP",
+    "printed": ["Recreativo Huelva"]
+  },
+  {
+    "id": "sabadell",
+    "name": "Sabadell",
+    "country": "ESP",
+    "printed": ["CE Sabadell"]
+  },
+  {
+    "id": "sant-andreu",
+    "name": "Sant Andreu",
+    "country": "ESP",
+    "printed": ["UE Sant Andreu"]
+  },
+  {
+    "id": "sevilla",
+    "name": "Sevilla",
+    "country": "ESP",
+    "printed": ["Sevilla FC", "Sevilla"]
+  },
+  {
+    "id": "sporting",
+    "name": "Sporting",
+    "country": "ESP",
+    "printed": ["Sporting Gijón"]
+  },
+  {
+    "id": "talavera",
+    "name": "Talavera",
+    "country": "ESP",
+    "printed": ["CF Talavera"]
+  },
+  {
+    "id": "tenerife",
+    "name": "Tenerife",
+    "country": "ESP",
+    "printed": ["CD Tenerife"]
+  },
+  {
+    "id": "ucam-murcia",
+    "name": "UCAM Murcia",
+    "country": "ESP",
+    "printed": ["UCAM Murcia CF"]
+  },
+  {
+    "id": "valencia",
+    "name": "Valencia",
+    "country": "ESP",
+    "printed": ["Valencia CF"]
+  },
+  {
+    "id": "valladolid",
+    "name": "Valladolid",
+    "country": "ESP",
+    "printed": ["Real Valladolid", "Real Valladolid CF"]
+  },
+  {
+    "id": "villanovense",
+    "name": "Villanovense",
+    "country": "ESP",
+    "printed": ["CF Villanovense"]
+  },
+  {
+    "id": "villarreal",
+    "name": "Villarreal",
+    "country": "ESP",
+    "printed": ["Villarreal CF", "Villarreal"]
+  },
+  {
+    "id": "zaragoza",
+    "name": "Zaragoza",
+    "country": "ESP",
+    "printed": ["Real Zaragoza"]
+  },
+  {
+    "id": "aris-limassol",
+    "name": "Aris Limassol",
+    "country": "CYP",
+    "printed": ["Aris Limassol"]
+  },
+  {
+    "id": "bayer-leverkusen",
+    "name": "Bayer Leverkusen",
+    "country": "GER",
+    "printed": ["Bayer Leverkusen"]
+  },
+  {
+    "id": "celje",
+    "name": "Celje",
+    "country": "SVN",
+    "printed": ["NK Celje"]
+  },
+  {
+    "id": "celtic",
+    "name": "Celtic",
+    "country": "SCO",
+    "printed": ["Celtic FC"]
+  },
+  {
+    "id": "chelsea",
+    "name": "Chelsea",
+    "country": "ENG",
+    "printed": ["Chelsea FC"]
+  },
+  {
+    "id": "copenhague",
+    "name": "Copenhague",
+    "country": "DEN",
+    "printed": ["FC København"]
+  },
+  {
+    "id": "dinamo-zagreb",
+    "name": "Dinamo de Zagreb",
+    "country": "CRO",
+    "printed": ["Dinamo Zagreb"]
+  },
+  {
+    "id": "eintracht",
+    "name": "Eintracht de Fráncfort",
+    "country": "GER",
+    "printed": ["Eintracht Frankfurt"]
+  },
+  {
+    "id": "ferencvaros",
+    "name": "Ferencváros",
+    "country": "HUN",
+    "printed": ["Ferencvárosi TC"]
+  },
+  {
+    "id": "fiorentina",
+    "name": "Fiorentina",
+    "country": "ITA",
+    "printed": ["ACF Fiorentina"]
+  },
+  {
+    "id": "gent",
+    "name": "Gante",
+    "country": "BEL",
+    "printed": ["KAA Gent"]
+  },
+  {
+    "id": "hjk",
+    "name": "HJK Helsinki",
+    "country": "FIN",
+    "printed": ["HJK Helsinki"]
+  },
+  {
+    "id": "jagiellonia",
+    "name": "Jagiellonia",
+    "country": "POL",
+    "printed": ["Jagiellonia Białystok"]
+  },
+  {
+    "id": "kryvbas",
+    "name": "Kryvbas",
+    "country": "UKR",
+    "printed": ["Kryvbas Kryvyi Rih"]
+  },
+  {
+    "id": "legia",
+    "name": "Legia de Varsovia",
+    "country": "POL",
+    "printed": ["Legia Warszawa"]
+  },
+  {
+    "id": "ludogorets",
+    "name": "Ludogorets",
+    "country": "BUL",
+    "printed": ["PFC Ludogorets Razgrad"]
+  },
+  {
+    "id": "manchester-united",
+    "name": "Manchester United",
+    "country": "ENG",
+    "printed": ["Manchester United"]
+  },
+  {
+    "id": "mlada-boleslav",
+    "name": "Mladá Boleslav",
+    "country": "CZE",
+    "printed": ["FK Mladá Boleslav"]
+  },
+  {
+    "id": "petrocub",
+    "name": "Petrocub",
+    "country": "MDA",
+    "printed": ["CS Petrocub"]
+  },
+  {
+    "id": "rangers",
+    "name": "Rangers",
+    "country": "SCO",
+    "printed": ["Rangers FC"]
+  },
+  {
+    "id": "roma",
+    "name": "Roma",
+    "country": "ITA",
+    "printed": ["AS Roma"]
+  },
+  {
+    "id": "sparta-praga",
+    "name": "Sparta de Praga",
+    "country": "CZE",
+    "printed": ["AC Sparta Praha"]
+  },
+  {
+    "id": "vitoria-guimaraes",
+    "name": "Vitória de Guimarães",
+    "country": "POR",
+    "printed": ["Vitória Guimarães"]
+  },
+  {
+    "id": "zenit",
+    "name": "Zenit",
+    "country": "RUS",
+    "printed": ["Zenit St. Petersburg"]
+  }
+]

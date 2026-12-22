@@ -1,0 +1,24 @@
+name: ${STACK_NAME:-betis-fans}
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: ${STACK_NAME:-betis-fans}-db
+    restart: "no"
+    environment:
+      POSTGRES_DB: betisfans
+      POSTGRES_USER: betisfans
+      POSTGRES_PASSWORD: betisfans_dev
+    ports:
+      - "127.0.0.1:${DB_PORT:-5447}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U betisfans"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+    name: ${STACK_NAME:-betis-fans}_dev_pgdata
