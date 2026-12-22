@@ -13,7 +13,7 @@ const ANY_SCORE = /\d+-\d+/
 
 type Teams = Pick<RawMatch, 'home' | 'away' | 'score' | 'awarded'>
 
-function readTeams(content: string): Teams | null {
+export function readTeams(content: string): Teams | null {
   const awarded = TAG.exec(content)?.[1] === 'awarded'
   const text = content.replace(TAG, '')
   if (text.includes('[')) return null
