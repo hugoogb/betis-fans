@@ -1,0 +1,147 @@
+[
+  {
+    "id": "adrian",
+    "name": "Adrián",
+    "printed": ["ADRIAN"]
+  },
+  {
+    "id": "alvaro-valles",
+    "name": "Álvaro Valles",
+    "printed": ["Álvaro Valles"]
+  },
+  {
+    "id": "pau-lopez",
+    "name": "Pau López",
+    "printed": ["Pau López"]
+  },
+  {
+    "id": "bellerin",
+    "name": "Héctor Bellerín",
+    "printed": ["Héctor Bellerín"]
+  },
+  {
+    "id": "aitor-ruibal",
+    "name": "Aitor Ruibal",
+    "printed": ["Aitor Ruibal"]
+  },
+  {
+    "id": "angel-ortiz",
+    "name": "Ángel Ortiz",
+    "printed": ["Ángel Ortiz"]
+  },
+  {
+    "id": "diego-llorente",
+    "name": "Diego Llorente",
+    "printed": ["Diego LLORENTE"]
+  },
+  {
+    "id": "marc-bartra",
+    "name": "Marc Bartra",
+    "printed": ["Marc BARTRA"]
+  },
+  {
+    "id": "natan",
+    "name": "Natan",
+    "printed": ["Natan"]
+  },
+  {
+    "id": "valentin-gomez",
+    "name": "Valentín Gómez",
+    "printed": ["Valentin GOMEZ"]
+  },
+  {
+    "id": "ricardo-rodriguez",
+    "name": "Ricardo Rodríguez",
+    "printed": ["Ricardo RODRIGUEZ"]
+  },
+  {
+    "id": "junior-firpo",
+    "name": "Junior Firpo",
+    "printed": ["Junior FIRPO"]
+  },
+  {
+    "id": "marc-roca",
+    "name": "Marc Roca",
+    "printed": ["ROCA Marc"]
+  },
+  {
+    "id": "sergi-altimira",
+    "name": "Sergi Altimira",
+    "printed": ["Sergi ALTIMIRA"]
+  },
+  {
+    "id": "amrabat",
+    "name": "Sofyan Amrabat",
+    "printed": ["Sofyan AMRABAT"]
+  },
+  {
+    "id": "deossa",
+    "name": "Nelson Deossa",
+    "printed": ["Nelson DEOSSA"]
+  },
+  {
+    "id": "fidalgo",
+    "name": "Álvaro Fidalgo",
+    "printed": ["Alvaro FIDALGO"]
+  },
+  {
+    "id": "lo-celso",
+    "name": "Giovani Lo Celso",
+    "printed": ["Giovani Lo Celso"]
+  },
+  {
+    "id": "isco",
+    "name": "Isco",
+    "printed": ["ISCO"]
+  },
+  {
+    "id": "fornals",
+    "name": "Pablo Fornals",
+    "printed": ["Pablo FORNALS"]
+  },
+  {
+    "id": "pablo-garcia",
+    "name": "Pablo García",
+    "printed": ["Pablo García"]
+  },
+  {
+    "id": "antony",
+    "name": "Antony",
+    "printed": ["ANTONY"]
+  },
+  {
+    "id": "abde",
+    "name": "Abde Ezzalzouli",
+    "printed": ["Abde EZZALZOULI"]
+  },
+  {
+    "id": "riquelme",
+    "name": "Rodrigo Riquelme",
+    "printed": ["Rodrigo RIQUELME"]
+  },
+  {
+    "id": "chimy-avila",
+    "name": "Chimy Ávila",
+    "printed": ["Chimy Ávila"]
+  },
+  {
+    "id": "cucho",
+    "name": "Cucho Hernández",
+    "printed": ["Cucho HERNANDEZ"]
+  },
+  {
+    "id": "bakambu",
+    "name": "Cédric Bakambu",
+    "printed": ["Cedric BAKAMBU"]
+  },
+  {
+    "id": "dani-perez",
+    "name": "Dani Pérez",
+    "printed": ["Dani Pérez"]
+  },
+  {
+    "id": "ivan-corralejo",
+    "name": "Iván Corralejo",
+    "printed": ["Iván Corralejo"]
+  }
+]
