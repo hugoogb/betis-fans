@@ -25,8 +25,9 @@ pnpm db:import
 ```
 
 `pnpm db:import` loads the match archive from `data/`. It can be run again at any time: it updates what changed
-and never deletes matches. The match files in `data/openfootball/` come from
-[openfootball](https://github.com/openfootball) and are public domain (CC0).
+and never deletes matches. The results come from [openfootball](https://github.com/openfootball),
+[schochastics/football-data](https://github.com/schochastics/football-data), Spanish Wikipedia and
+[RSSSF](https://www.rsssf.org). `data/README.md` has the licences, what each one covers and the known gaps.
 
 ### Checks
 

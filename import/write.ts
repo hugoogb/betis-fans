@@ -4,7 +4,7 @@ import {
   eq,
   getTableColumns,
   inArray,
-  ne,
+  notInArray,
   sql,
   type SQL,
 } from 'drizzle-orm'
@@ -31,29 +31,32 @@ import type { Archive } from './archive'
 import { seasonLabel } from './files'
 import { personId } from './names'
 import { BETIS, isAuthorFrom, isLeague, type FinalMatch } from './normalise'
+import { SOURCES } from './sources'
 import { standings } from './standings'
-import type { Side } from './types'
+import type { Side, SourceId } from './types'
 
 export type ImportReport = { counts: Record<string, number>; missing: string[] }
+
+type Runs = Map<SourceId, number>
 
 type Rows<T extends PgTable> = T['$inferInsert'][]
 
 const LOCK = 1907
 const BATCH = 500
 
-const OPENFOOTBALL = {
-  id: 'openfootball',
-  name: 'openfootball',
-  licence: 'CC0-1.0',
-  url: 'https://github.com/openfootball',
-  credit: 'Datos de openfootball, de dominio público',
-}
-const sourceId = OPENFOOTBALL.id
+// Los nombres impresos son de openfootball; las demás fuentes ya vienen con nuestros ids.
+const ALIAS_SOURCE: SourceId = 'openfootball'
 
 const COMPETITIONS: Rows<typeof competition> = [
   { id: 'liga', name: 'LaLiga', kind: 'league' },
   { id: 'segunda', name: 'Segunda División', kind: 'league' },
   { id: 'copa', name: 'Copa del Rey', kind: 'cup' },
+  { id: 'copa-liga', name: 'Copa de la Liga', kind: 'cup' },
+  { id: 'supercopa', name: 'Supercopa de España', kind: 'cup' },
+  { id: 'champions-league', name: 'Champions League', kind: 'cup' },
+  { id: 'copa-uefa', name: 'Copa de la UEFA', kind: 'cup' },
+  { id: 'recopa', name: 'Recopa de Europa', kind: 'cup' },
+  { id: 'copa-ferias', name: 'Copa de Ferias', kind: 'cup' },
   { id: 'europa-league', name: 'Europa League', kind: 'cup' },
   { id: 'conference-league', name: 'Conference League', kind: 'cup' },
 ]
@@ -90,7 +93,7 @@ const identity = (m: {
   awayId: string
 }) => [m.competitionId, m.seasonId, m.phase, m.homeId, m.awayId].join('|')
 
-function matchRow(m: FinalMatch, importRunId: number): typeof match.$inferInsert {
+function matchRow(m: FinalMatch, runs: Runs): typeof match.$inferInsert {
   return {
     slug: m.slug,
     competitionId: m.competition,
@@ -115,9 +118,9 @@ function matchRow(m: FinalMatch, importRunId: number): typeof match.$inferInsert
     awayPens: m.score?.pens?.[1],
     extraTime: m.score?.extraTime ?? false,
     attendance: m.attendance,
-    sourceId,
+    sourceId: m.source,
     sourceRef: m.sourceRef,
-    importRunId,
+    importRunId: runs.get(m.source)!,
   }
 }
 
@@ -147,7 +150,7 @@ async function writeReferences(tx: Database, { matches, names }: Archive) {
     .insert(teamAlias)
     .values(
       names.teams.flatMap(({ id, printed }) =>
-        printed.map((alias) => ({ sourceId, alias, teamId: id })),
+        printed.map((alias) => ({ sourceId: ALIAS_SOURCE, alias, teamId: id })),
       ),
     )
     .onConflictDoUpdate({
@@ -158,7 +161,7 @@ async function writeReferences(tx: Database, { matches, names }: Archive) {
     .insert(personAlias)
     .values(
       names.people.flatMap(({ id, printed }) =>
-        printed.map((alias) => ({ sourceId, alias, personId: id })),
+        printed.map((alias) => ({ sourceId: ALIAS_SOURCE, alias, personId: id })),
       ),
     )
     .onConflictDoUpdate({
@@ -168,7 +171,7 @@ async function writeReferences(tx: Database, { matches, names }: Archive) {
 }
 
 // Devuelve el id de cada partido por su slug en esta importación.
-async function writeMatches(tx: Database, matches: FinalMatch[], runId: number) {
+async function writeMatches(tx: Database, matches: FinalMatch[], runs: Runs) {
   const moved = sql`(${match.playedOn}, ${match.localTime}, ${match.kickoff}, ${match.venueId}, ${match.status})
     IS DISTINCT FROM
     (excluded.played_on, excluded.local_time, excluded.kickoff, excluded.venue_id, excluded.status)`
@@ -176,7 +179,7 @@ async function writeMatches(tx: Database, matches: FinalMatch[], runId: number) 
   for (const batch of batches(matches)) {
     const rows = await tx
       .insert(match)
-      .values(batch.map((m) => matchRow(m, runId)))
+      .values(batch.map((m) => matchRow(m, runs)))
       .onConflictDoUpdate({
         target: [match.competitionId, match.seasonId, match.phase, match.homeId, match.awayId],
         // El slug no está aquí: se fija una vez y no cambia.
@@ -227,7 +230,7 @@ async function writeDetails(
   tx: Database,
   { matches, names, corrections }: Archive,
   ids: Map<string, number>,
-  runId: number,
+  runs: Runs,
 ) {
   const lineups: Rows<typeof lineupEntry> = []
   const events: Rows<typeof matchEvent> = []
@@ -267,7 +270,10 @@ async function writeDetails(
     detail.officials.forEach((name, seq) => officials.push({ matchId, seq, name }))
   }
 
-  const imported = tx.select({ id: match.id }).from(match).where(eq(match.importRunId, runId))
+  const imported = tx
+    .select({ id: match.id })
+    .from(match)
+    .where(inArray(match.importRunId, [...runs.values()]))
   for (const table of [lineupEntry, matchEvent, matchOfficial, matchCorrection]) {
     await tx.delete(table).where(inArray(table.matchId, imported))
   }
@@ -303,52 +309,61 @@ async function writeStandings(tx: Database, matches: FinalMatch[]) {
   return count
 }
 
-async function write(tx: Database, archive: Archive, runId: number): Promise<ImportReport> {
+async function write(tx: Database, archive: Archive, runs: Runs): Promise<ImportReport> {
   const [lock] = await tx
     .select({ acquired: sql<boolean>`acquired` })
     .from(sql`pg_try_advisory_xact_lock(${LOCK}) AS acquired`)
   if (!lock.acquired) throw new Error('Ya hay una importación en marcha')
 
   await writeReferences(tx, archive)
-  const ids = await writeMatches(tx, archive.matches, runId)
-  const details = await writeDetails(tx, archive, ids, runId)
+  const ids = await writeMatches(tx, archive.matches, runs)
+  const details = await writeDetails(tx, archive, ids, runs)
   const table = await writeStandings(tx, archive.matches)
   const missing = await tx
-    .select({ slug: match.slug })
+    .select({ slug: match.slug, sourceId: match.sourceId })
     .from(match)
-    .where(and(eq(match.sourceId, sourceId), ne(match.importRunId, runId)))
+    .where(notInArray(match.importRunId, [...runs.values()]))
     .orderBy(match.slug)
 
   const counts = { matches: ids.size, ...details, standings: table, missing: missing.length }
-  await tx
-    .update(importRun)
-    .set({ status: 'ok', finishedAt: new Date(), counts })
-    .where(eq(importRun.id, runId))
+  for (const [sourceId, runId] of runs) {
+    const own = {
+      matches: archive.matches.filter((m) => m.source === sourceId).length,
+      missing: missing.filter((row) => row.sourceId === sourceId).length,
+    }
+    await tx
+      .update(importRun)
+      .set({ status: 'ok', finishedAt: new Date(), counts: own })
+      .where(eq(importRun.id, runId))
+  }
   return { counts, missing: missing.map((row) => row.slug) }
 }
 
 export async function writeArchive(db: Database, archive: Archive): Promise<ImportReport> {
   await db
     .insert(source)
-    .values(OPENFOOTBALL)
+    .values(
+      SOURCES.map(({ id, name, licence, url, credit }) => ({ id, name, licence, url, credit })),
+    )
     .onConflictDoUpdate({
       target: source.id,
       set: incoming(source, ['name', 'licence', 'url', 'credit']),
     })
   // Fuera de la transacción, para que un fallo quede anotado.
-  const [run] = await db
+  const started = await db
     .insert(importRun)
-    .values({ sourceId, revision: archive.revision })
-    .returning({ id: importRun.id })
+    .values(SOURCES.map(({ id, revision }) => ({ sourceId: id, revision })))
+    .returning({ id: importRun.id, sourceId: importRun.sourceId })
+  const runs: Runs = new Map(started.map((run) => [run.sourceId as SourceId, run.id]))
 
   try {
-    return await db.transaction((tx) => write(tx, archive, run.id))
+    return await db.transaction((tx) => write(tx, archive, runs))
   } catch (cause) {
     const error = reasonOf(cause)
     await db
       .update(importRun)
       .set({ status: 'failed', finishedAt: new Date(), error })
-      .where(eq(importRun.id, run.id))
+      .where(inArray(importRun.id, [...runs.values()]))
     throw new Error(error, { cause })
   }
 }

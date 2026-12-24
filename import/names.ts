@@ -10,7 +10,7 @@ export type Names = { teams: TeamEntry[]; people: PersonEntry[]; venues: VenueEn
 export const NAMES: Names = { teams, people, venues }
 
 const findId = (entries: { id: string; printed: string[] }[], printed: string) =>
-  entries.find((entry) => entry.printed.includes(printed))?.id
+  entries.find((entry) => entry.id === printed || entry.printed.includes(printed))?.id
 
 export const teamId = (names: Names, printed: string) =>
   findId(names.teams, printed.replace(/ \([A-Z]{3}\)$/, ''))

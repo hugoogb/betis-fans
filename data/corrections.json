@@ -1,5 +1,21 @@
 [
   {
+    "match": "1999-00-liga-barcelona-sevilla",
+    "field": "homeGoals",
+    "value": 2,
+    "sourceUrl": "https://www.rsssf.org/tabless/span00.html",
+    "recordedOn": "2026-12-24",
+    "note": "schochastics da 1-0; RSSSF y Wikipedia dan 2-0"
+  },
+  {
+    "match": "2009-10-segunda-hercules-castellon",
+    "field": "awayGoals",
+    "value": 1,
+    "sourceUrl": "https://www.rsssf.org/tabless/span2010.html",
+    "recordedOn": "2026-12-24",
+    "note": "Las listas de resultados dan 1-2, pero la clasificación final (71 puntos del Hércules) solo cuadra con 1-1"
+  },
+  {
     "match": "2021-22-copa-final-betis-valencia",
     "field": "neutral",
     "value": true,

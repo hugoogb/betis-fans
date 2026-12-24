@@ -22,11 +22,19 @@ import {
 import type { Database } from '@/db/types'
 import { loadArchive, type Archive } from '@/import/archive'
 import type { FinalMatch } from '@/import/normalise'
+import { SOURCES } from '@/import/sources'
 import { writeArchive } from '@/import/write'
 import { createTestDb } from './db'
 
 const ALAVES = '2025-26-liga-betis-alaves'
-const archive = loadArchive()
+// Solo la carga y la repetición necesitan todas las temporadas; el resto va mucho más rápido con estas.
+const recent = ({ matches, corrections, names }: Archive): Archive => ({
+  names,
+  matches: matches.filter((m) => m.season >= 2021),
+  corrections: corrections.filter((c) => c.match >= '2021'),
+})
+const complete = loadArchive()
+const archive = recent(complete)
 let db: Database
 
 beforeEach(async () => {
@@ -98,55 +106,57 @@ const points = async () => {
 }
 
 test('carga el archivo completo', async () => {
-  const report = await writeArchive(db, archive)
+  const report = await writeArchive(db, complete)
   expect(await balance()).toEqual({
-    played: 601,
-    won: 245,
-    drawn: 152,
-    lost: 204,
-    goalsFor: 846,
-    goalsAgainst: 810,
+    played: 3532,
+    won: 1433,
+    drawn: 881,
+    lost: 1218,
+    goalsFor: 5021,
+    goalsAgainst: 4737,
   })
   expect(await balance({ rival: 'sevilla' })).toEqual({
-    played: 27,
-    won: 5,
-    drawn: 9,
-    lost: 13,
-    goalsFor: 29,
-    goalsAgainst: 45,
+    played: 145,
+    won: 42,
+    drawn: 37,
+    lost: 66,
+    goalsFor: 169,
+    goalsAgainst: 218,
   })
   expect(await balance({ competitions: ['liga', 'segunda'] })).toMatchObject({
-    won: 208,
-    drawn: 139,
-    lost: 189,
-    goalsFor: 715,
-    goalsAgainst: 737,
+    won: 1173,
+    drawn: 754,
+    lost: 1045,
+    goalsFor: 4137,
+    goalsAgainst: 4041,
   })
   expect(await balance({ competitions: ['copa'] })).toMatchObject({
-    won: 16,
-    drawn: 4,
-    lost: 2,
-    goalsFor: 63,
-    goalsAgainst: 22,
+    won: 196,
+    drawn: 97,
+    lost: 134,
+    goalsFor: 699,
+    goalsAgainst: 553,
   })
   expect(await balance({ competitions: ['europa-league', 'conference-league'] })).toMatchObject({
-    won: 21,
-    drawn: 9,
-    lost: 13,
-    goalsFor: 68,
-    goalsAgainst: 51,
+    won: 30,
+    drawn: 17,
+    lost: 16,
+    goalsFor: 95,
+    goalsAgainst: 65,
   })
-  expect(await db.$count(match)).toBe(5467)
-  expect(await db.$count(standing)).toBe(282)
+  expect(await db.$count(match)).toBe(27788)
+  expect(await db.$count(standing)).toBe(1559)
   expect(await db.$count(lineupEntry, eq(lineupEntry.starter, true))).toBe(836)
   expect(
     await db.$count(matchEvent, inArray(matchEvent.kind, ['goal', 'penalty', 'own_goal'])),
   ).toBe(107)
-  expect(await db.$count(matchCorrection)).toBe(2)
-  expect(report).toMatchObject({ counts: { matches: 5467, standings: 282 }, missing: [] })
-  expect(await db.select().from(importRun)).toMatchObject([
-    { status: 'ok', counts: report.counts, revision: archive.revision, error: null },
-  ])
+  expect(await db.$count(matchCorrection)).toBe(4)
+  expect(report).toMatchObject({ counts: { matches: 27788, standings: 1559 }, missing: [] })
+  const runs = await db.select().from(importRun).orderBy(asc(importRun.id))
+  expect(runs).toMatchObject(
+    SOURCES.map(({ id, revision }) => ({ sourceId: id, revision, status: 'ok', error: null })),
+  )
+  expect(runs.map((run) => run.counts.matches)).toEqual([5467, 14364, 7530, 427])
 })
 
 test('guarda la ficha con las personas del Betis', async () => {
@@ -187,13 +197,13 @@ test('guarda la prórroga y la tanda aparte', async () => {
 })
 
 test('importar dos veces deja lo mismo', async () => {
-  await writeArchive(db, archive)
+  await writeArchive(db, complete)
   const first = await contents()
-  const report = await writeArchive(db, archive)
+  const report = await writeArchive(db, complete)
   expect(await contents()).toEqual(first)
   expect(report.missing).toEqual([])
   expect(await db.$count(match, sql`${match.calendarSequence} <> 0`)).toBe(0)
-  expect(await db.$count(importRun)).toBe(2)
+  expect(await db.$count(importRun)).toBe(2 * SOURCES.length)
 })
 
 test('un partido aplazado sigue siendo el mismo', async () => {
@@ -229,7 +239,7 @@ test('un marcador corregido cambia la clasificación', async () => {
     sourceUrl: 'https://example.com',
     recordedOn: '2026-12-22',
   }
-  const corrected = loadArchive([...archive.corrections, fix])
+  const corrected = recent(loadArchive([...complete.corrections, fix]))
   await writeArchive(db, corrected)
   expect(await points()).toBe(58)
   const { id } = await stored(ALAVES)
@@ -253,8 +263,8 @@ test('un fallo a medias no toca lo que había', async () => {
   await expect(writeArchive(db, broken)).rejects.toThrow('match_slug_unique')
   expect(await contents()).toEqual(before)
   const runs = await db.select().from(importRun).orderBy(asc(importRun.id))
-  expect(runs).toHaveLength(2)
-  expect(runs[1]).toMatchObject({
+  expect(runs).toHaveLength(2 * SOURCES.length)
+  expect(runs.at(-1)).toMatchObject({
     status: 'failed',
     error: expect.stringContaining('match_slug_unique'),
     finishedAt: expect.any(Date),
@@ -271,5 +281,5 @@ test('no se pisan dos importaciones', async () => {
   })
   await expect(writeArchive(busy, archive)).rejects.toThrow('Ya hay una importación en marcha')
   expect(await db.$count(match)).toBe(0)
-  expect(await db.select().from(importRun)).toMatchObject([{ status: 'failed' }])
+  expect(await db.select().from(importRun)).toMatchObject(SOURCES.map(() => ({ status: 'failed' })))
 })
