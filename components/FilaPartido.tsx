@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { MatchRow } from '@/lib/queries/common'
-import { fechaCorta, nombreFase } from '@/lib/texto'
+import { competicionYFase, fechaCorta } from '@/lib/texto'
 import { Marcador } from './Marcador'
 
 const peso = (id: string) => (id === 'betis' ? 'font-bold' : '')
@@ -17,9 +17,7 @@ export function FilaPartido({ row, compacta }: { row: MatchRow; compacta?: boole
           className={`text-tinta-suave col-span-3 flex flex-wrap gap-x-3 text-[0.92rem] ${compacta ? '' : 'md:contents'}`}
         >
           <span className="cifras">{row.date ? fechaCorta(row.date) : 'Sin fecha'}</span>{' '}
-          <span>
-            {row.competition}, {nombreFase(row.phase, row.matchday).toLowerCase()}
-          </span>
+          <span>{competicionYFase(row)}</span>
         </span>{' '}
         <span className={`min-w-0 text-right wrap-break-word ${peso(row.home.id)}`}>
           {row.home.name}

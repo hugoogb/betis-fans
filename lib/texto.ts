@@ -1,3 +1,5 @@
+import type { Phase } from '@/import/phases'
+
 const MESES = [
   'enero',
   'febrero',
@@ -13,16 +15,27 @@ const MESES = [
   'diciembre',
 ]
 
-const FASES: Record<string, string> = {
+const FASES: Record<Exclude<Phase, 'league'>, string> = {
+  'second-phase': 'Segunda fase',
+  promotion: 'Fase de ascenso',
   qualifying: 'Previa',
   group: 'Fase de grupos',
   playoff: 'Eliminatoria previa a octavos',
   r1: 'Primera ronda',
+  'r1-replay': 'Desempate de primera ronda',
   r2: 'Segunda ronda',
-  r3: 'Dieciseisavos',
+  'r2-replay': 'Desempate de segunda ronda',
+  r3: 'Tercera ronda',
+  r4: 'Cuarta ronda',
+  r5: 'Quinta ronda',
+  r32: 'Dieciseisavos',
+  'r32-replay': 'Desempate de dieciseisavos',
   r16: 'Octavos',
+  'r16-replay': 'Desempate de octavos',
   qf: 'Cuartos',
+  'qf-replay': 'Desempate de cuartos',
   sf: 'Semifinal',
+  'sf-replay': 'Desempate de semifinal',
   final: 'Final',
 }
 
@@ -49,11 +62,25 @@ export function diaYMes(date: string): string {
   return `${day} de ${month}`
 }
 
-export function nombreFase(phase: string, matchday: number | null): string {
-  if (phase === 'league') return `Jornada ${matchday}`
-  const name = FASES[phase]
+type Ronda = { competitionId: string; seasonId: number; phase: string; matchday: number | null }
+
+// Sin jornada conocida, una liga no tiene más que decir que su nombre.
+export function nombreFase({ competitionId, seasonId, phase, matchday }: Ronda): string | null {
+  if (phase === 'league') return matchday === null ? null : `Jornada ${matchday}`
+  if (competitionId === 'copa') {
+    // Desde 2020-21 la tercera ronda de la Copa es la de dieciseisavos.
+    if (phase === 'r3' && seasonId >= 2020) return FASES.r32
+    // En 1925-26, dos equipos empatados en su grupo jugaron otro partido.
+    if (phase === 'playoff') return 'Desempate de grupo'
+  }
+  const name = FASES[phase as keyof typeof FASES]
   if (!name) throw new Error(`Fase desconocida: ${phase}`)
   return name
+}
+
+export function competicionYFase(row: Ronda & { competition: string }): string {
+  const phase = nombreFase(row)
+  return phase ? `${row.competition}, ${phase.toLowerCase()}` : row.competition
 }
 
 export function nombreLegible(printed: string): string {

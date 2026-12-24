@@ -2,6 +2,7 @@
   {
     "year": 1935,
     "season": "1934-35",
+    "match": "1934-35-liga-racing-betis",
     "title": "Liga 1934-35",
     "result": "Racing 0-5 Betis",
     "summary": "El Betis ganó en Santander en la última jornada y terminó un punto por encima del Madrid.",
@@ -19,6 +20,7 @@
   {
     "year": 1977,
     "season": "1976-77",
+    "match": "1976-77-copa-final-betis-athletic",
     "title": "Copa del Rey 1977",
     "result": "Betis 2-2 Athletic, 8-7 en penaltis",
     "summary": "López empató dos veces, la segunda en la prórroga. Esnaola paró el último penalti, que lanzó el otro portero, Iribar.",
@@ -35,6 +37,7 @@
   {
     "year": 2005,
     "season": "2004-05",
+    "match": "2004-05-copa-final-betis-osasuna",
     "title": "Copa del Rey 2005",
     "result": "Osasuna 1-2 Betis, en la prórroga",
     "summary": "Marcó Oliveira, empató Aloisi y Dani decidió la final en la prórroga.",
@@ -54,6 +57,7 @@
   {
     "year": 2022,
     "season": "2021-22",
+    "match": "2021-22-copa-final-betis-valencia",
     "title": "Copa del Rey 2022",
     "result": "Betis 1-1 Valencia, 5-4 en penaltis",
     "summary": "Borja Iglesias adelantó al Betis en Sevilla y Hugo Duro empató. Juan Miranda marcó el penalti decisivo.",

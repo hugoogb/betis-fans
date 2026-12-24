@@ -1,5 +1,14 @@
 import { expect, test } from 'vitest'
-import { fechaCorta, fechaLarga, frase, minuto, nombreFase, nombreLegible } from '@/lib/texto'
+import { PHASES } from '@/import/phases'
+import {
+  competicionYFase,
+  fechaCorta,
+  fechaLarga,
+  frase,
+  minuto,
+  nombreFase,
+  nombreLegible,
+} from '@/lib/texto'
 
 test('fechas', () => {
   expect(fechaLarga('2022-04-23')).toBe('23 de abril de 2022')
@@ -16,24 +25,33 @@ test('minutos y listas', () => {
   expect(frase(['Liga', 'Copa', 'Europa'])).toBe('Liga, Copa y Europa')
 })
 
-test.each([
-  ['league', 2, 'Jornada 2'],
-  ['qualifying', null, 'Previa'],
-  ['group', null, 'Fase de grupos'],
-  ['playoff', null, 'Eliminatoria previa a octavos'],
-  ['r1', null, 'Primera ronda'],
-  ['r2', null, 'Segunda ronda'],
-  ['r3', null, 'Dieciseisavos'],
-  ['r16', null, 'Octavos'],
-  ['qf', null, 'Cuartos'],
-  ['sf', null, 'Semifinal'],
-  ['final', null, 'Final'],
-])('fase %s', (phase, matchday, text) => {
-  expect(nombreFase(phase, matchday)).toBe(text)
+const ronda = (phase: string, competitionId = 'copa', seasonId = 1980) => ({
+  competition: 'Copa del Rey',
+  competitionId,
+  seasonId,
+  phase,
+  matchday: null,
 })
 
-test('una fase desconocida es un error', () => {
-  expect(() => nombreFase('otra', null)).toThrow('otra')
+test('todas las fases tienen nombre', () => {
+  for (const phase of PHASES.filter((known) => known !== 'league')) {
+    expect(nombreFase(ronda(phase))).toMatch(/^[A-Z]/)
+  }
+  expect(() => nombreFase(ronda('otra'))).toThrow('otra')
+})
+
+test('la jornada solo se dice si se sabe', () => {
+  const league = { ...ronda('league', 'liga'), competition: 'Primera División' }
+  expect(competicionYFase({ ...league, matchday: 2 })).toBe('Primera División, jornada 2')
+  expect(competicionYFase(league)).toBe('Primera División')
+})
+
+test('una misma ronda no se llama igual en todas las épocas', () => {
+  expect(nombreFase(ronda('r3', 'copa', 2021))).toBe('Dieciseisavos')
+  expect(nombreFase(ronda('r3', 'copa', 1980))).toBe('Tercera ronda')
+  expect(nombreFase(ronda('r3', 'copa-uefa', 1995))).toBe('Tercera ronda')
+  expect(nombreFase(ronda('playoff', 'copa', 1925))).toBe('Desempate de grupo')
+  expect(nombreFase(ronda('playoff', 'europa-league', 2021))).toBe('Eliminatoria previa a octavos')
 })
 
 test.each([

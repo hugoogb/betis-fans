@@ -44,4 +44,5 @@ pnpm build && DATABASE_URL=postgresql://betisfans:betisfans_dev@127.0.0.1:5447/b
 ### Content written by hand
 
 `data/trophies.json`, `data/historia.json` and `data/estadio.json` hold texts with their source links. The stadium
-return date in `data/estadio.json` goes stale: update `text` and `asOf` together.
+return date in `data/estadio.json` goes stale: update `text` and `asOf` together. `data/penaltis.json` says who won the
+shoot-outs with no known score; a test compares it with the notes in `data/rsssf/copa.csv`.

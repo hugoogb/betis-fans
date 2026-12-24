@@ -26,7 +26,7 @@ export default async function CopaPage() {
     >
       {rounds.map(([phase, matches]) => (
         <section key={phase} className="mt-10">
-          <h2>{nombreFase(phase, null)}</h2>
+          <h2>{nombreFase(matches[0])}</h2>
           {matches.length > 1 && <p className="mt-2 font-semibold">{global(matches)}</p>}
           <ListaPartidos rows={matches} />
         </section>

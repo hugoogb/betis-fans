@@ -1,6 +1,6 @@
 import { beforeAll, expect, test, vi } from 'vitest'
 import type { Database } from '@/db/types'
-import { createArchiveDb } from './archive-db'
+import { openArchive } from './archive-db'
 import { matchLinks, renderPage, textOf } from './pages'
 
 const state = vi.hoisted(() => ({ db: undefined as unknown }))
@@ -15,7 +15,7 @@ import { aniversarios } from '@/lib/queries/today'
 
 let db: Database
 beforeAll(async () => {
-  db = await createArchiveDb()
+  db = await openArchive()
   state.db = db
 })
 

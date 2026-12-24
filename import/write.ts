@@ -48,7 +48,7 @@ const BATCH = 500
 const ALIAS_SOURCE: SourceId = 'openfootball'
 
 const COMPETITIONS: Rows<typeof competition> = [
-  { id: 'liga', name: 'LaLiga', kind: 'league' },
+  { id: 'liga', name: 'Primera División', kind: 'league' },
   { id: 'segunda', name: 'Segunda División', kind: 'league' },
   { id: 'copa', name: 'Copa del Rey', kind: 'cup' },
   { id: 'copa-liga', name: 'Copa de la Liga', kind: 'cup' },

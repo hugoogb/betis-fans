@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { beforeAll, expect, test, vi } from 'vitest'
+import penaltis from '@/data/penaltis.json'
 import type { Database } from '@/db/types'
-import { createArchiveDb } from './archive-db'
+import { loadArchive } from '@/import/archive'
+import { seasonLabel } from '@/import/files'
+import { openArchive } from './archive-db'
 import { matchLinks, renderPage, textOf } from './pages'
 
 const state = vi.hoisted(() => ({ db: undefined as unknown }))
@@ -13,7 +17,7 @@ vi.mock('@/lib/db', () => ({
 import PartidoPage, { generateMetadata } from '@/app/partidos/[slug]/page'
 
 beforeAll(async () => {
-  state.db = (await createArchiveDb()) satisfies Database
+  state.db = (await openArchive()) satisfies Database
 })
 
 const props = (slug: string) => ({ params: Promise.resolve({ slug }) })
@@ -48,7 +52,42 @@ test('un partido con solo el resultado', async () => {
   for (const heading of ['Goles', 'Alineaciones', 'Tarjetas', 'Árbitros']) {
     expect(html).not.toMatch(new RegExp(`<h2[^>]*>${heading}`))
   }
+  expect(text).toContain('No tenemos goleadores, tarjetas ni alineaciones de este partido.')
   expect(text).not.toMatch(/null|undefined/)
+})
+
+test('un partido sin fecha ni jornada', async () => {
+  const slug = '1928-29-segunda-betis-alaves'
+  const text = textOf(await page(slug))
+  expect(text).toContain('Fecha sin dato')
+  expect(text).not.toMatch(/null|undefined|jornada|Partido anterior|Partido siguiente/i)
+  expect((await generateMetadata(props(slug))).title).toMatch(/^Betis \d+-\d+ Alavés$/)
+})
+
+test('si puede haber partidos sin fecha en medio, se dice', async () => {
+  expect(textOf(await page('1990-91-liga-betis-tenerife'))).toContain(
+    'Partido siguiente con fecha:',
+  )
+})
+
+test('tandas de las que solo se sabe quién ganó', async () => {
+  const { matches } = loadArchive()
+  const noted = readFileSync('data/rsssf/copa.csv', 'utf8')
+    .split('\n')
+    .flatMap((line) => {
+      const [competition, season, phase, , home, away, , , , note] = line.split(',')
+      const winner = note?.match(/^Pasa el (\S+) por penaltis/)?.[1]
+      if (!winner) return []
+      const match = `${seasonLabel(Number(season))}-${competition}-${phase}-${home}-${away}`
+      return [{ match, winner: winner === 'Betis' ? 'betis' : home === 'betis' ? away : home }]
+    })
+  expect(penaltis).toEqual(noted)
+  const pending = new Set(penaltis.map(({ match }) => match))
+  expect(matches.filter((m) => pending.has(m.slug))).toHaveLength(7)
+
+  const text = textOf(await page('1976-77-copa-qf-hercules-betis'))
+  expect(text).toContain('El Betis ganó en los penaltis; no sabemos el resultado de la tanda')
+  expect(text).toContain('Derrota y penaltis')
 })
 
 test('la final de 2022', async () => {

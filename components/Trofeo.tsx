@@ -4,7 +4,11 @@ import type trophies from '@/data/trophies.json'
 type Trophy = (typeof trophies)[number]
 
 // Lo que se cuenta de un título; el encabezado lo pone cada página.
-export function Trofeo({ trophy: { year, result, summary, facts, sources } }: { trophy: Trophy }) {
+export function Trofeo({
+  trophy: { year, season, match, result, summary, facts, sources },
+}: {
+  trophy: Trophy
+}) {
   return (
     <>
       <p className="font-display text-verde-hondo mt-3 text-xl leading-tight font-black">
@@ -19,16 +23,17 @@ export function Trofeo({ trophy: { year, result, summary, facts, sources } }: { 
           </div>
         ))}
       </dl>
-      {year === 2022 && (
-        <p className="mt-3 flex flex-wrap gap-x-5">
-          <Link href="/copa-2022" className="enlace inline-flex min-h-11 items-center">
-            Los ocho partidos
-          </Link>
-          <Link href="/temporadas/2021-22" className="enlace inline-flex min-h-11 items-center">
-            La temporada
-          </Link>
-        </p>
-      )}
+      <p className="mt-3 flex flex-wrap gap-x-5">
+        <Link
+          href={year === 2022 ? '/copa-2022' : `/partidos/${match}`}
+          className="enlace inline-flex min-h-11 items-center"
+        >
+          {year === 2022 ? 'Los ocho partidos' : 'El partido'}
+        </Link>
+        <Link href={`/temporadas/${season}`} className="enlace inline-flex min-h-11 items-center">
+          La temporada
+        </Link>
+      </p>
       <p className="text-tinta-suave mt-3 text-[0.88rem]">
         Fuentes:{' '}
         {sources.map(([name, url], i) => (

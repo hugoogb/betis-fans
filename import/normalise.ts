@@ -1,5 +1,6 @@
 import { seasonLabel } from './files'
 import { personId, teamId, venueId, type Names } from './names'
+import { PHASES, type Phase } from './phases'
 import type {
   CompetitionId,
   RawDetail,
@@ -10,33 +11,6 @@ import type {
   SourceFile,
   SourceId,
 } from './types'
-
-const PHASES = [
-  'league',
-  'second-phase',
-  'promotion',
-  'qualifying',
-  'group',
-  'playoff',
-  'r1',
-  'r1-replay',
-  'r2',
-  'r2-replay',
-  'r3',
-  'r4',
-  'r5',
-  'r32',
-  'r32-replay',
-  'r16',
-  'r16-replay',
-  'qf',
-  'qf-replay',
-  'sf',
-  'sf-replay',
-  'final',
-] as const
-
-export type Phase = (typeof PHASES)[number]
 
 export type CorrectionField =
   'neutral' | 'venue' | 'date' | 'attendance' | 'homeGoals' | 'awayGoals'
