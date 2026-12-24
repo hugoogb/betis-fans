@@ -1,8 +1,6 @@
-import type { FinalMatch } from './normalise'
-import type { CompetitionId, RawMatch, SourceFile } from './types'
+import { isLeague, phaseOf, type FinalMatch } from './normalise'
+import type { RawMatch, SourceFile } from './types'
 
-// Todos contra todos a ida y vuelta: 20 equipos en Primera, 22 en Segunda.
-const LEAGUE_MATCHES: Partial<Record<CompetitionId, number>> = { liga: 380, segunda: 462 }
 const GOALS = ['goal', 'penalty', 'own_goal']
 
 function detailProblems({ score, detail }: RawMatch): string[] {
@@ -18,6 +16,16 @@ function detailProblems({ score, detail }: RawMatch): string[] {
   return problems
 }
 
+// Todos contra todos a ida y vuelta, sin contar segundas fases ni promociones.
+function leagueProblem(file: SourceFile, matches: RawMatch[]): string | null {
+  if (!isLeague(file)) return null
+  const league = matches.filter((m) => phaseOf(m.round, file) === 'league')
+  const teams = new Set(league.flatMap((m) => [m.home, m.away])).size
+  const expected = teams * (teams - 1)
+  if (league.length === expected) return null
+  return `${file.path}: ${league.length} partidos, se esperaban ${expected} en ${file.season}`
+}
+
 export function validate(
   read: { file: SourceFile; matches: RawMatch[] }[],
   final: FinalMatch[],
@@ -25,11 +33,9 @@ export function validate(
   const problems: string[] = []
 
   for (const { file, matches } of read) {
-    const expected = LEAGUE_MATCHES[file.competition]
     if (matches.length === 0) problems.push(`${file.path}: no se ha leído ningún partido`)
-    else if (expected && matches.length !== expected) {
-      problems.push(`${file.path}: ${matches.length} partidos, se esperaban ${expected}`)
-    }
+    const league = leagueProblem(file, matches)
+    if (league) problems.push(league)
     // Se mira lo leído, no lo corregido: una corrección cambia el marcador y no los sucesos.
     for (const match of matches) {
       for (const problem of detailProblems(match)) {
@@ -39,7 +45,7 @@ export function validate(
   }
 
   for (const { slug, season, date } of final) {
-    if (date < `${season}-07-01` || date > `${season + 1}-07-31`) {
+    if (date && (date < `${season}-07-01` || date > `${season + 1}-07-31`)) {
       problems.push(`${slug}: la fecha ${date} no es de la temporada`)
     }
   }

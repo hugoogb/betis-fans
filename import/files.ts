@@ -1,4 +1,4 @@
-import type { CompetitionId, SourceFile } from './types'
+import type { CompetitionId, SourceFile, SourceId } from './types'
 
 export const seasonLabel = (season: number) =>
   `${season}-${String((season + 1) % 100).padStart(2, '0')}`
@@ -10,6 +10,7 @@ const file = (
   competition: CompetitionId,
   flags: Partial<Pick<SourceFile, 'qualifying' | 'detailed'>> = {},
 ): SourceFile => ({
+  source: 'openfootball',
   path: `${folder}/${seasonLabel(season)}/${name}.txt`,
   competition,
   season,
@@ -33,4 +34,11 @@ export const SOURCE_FILES: SourceFile[] = [
   file(EUROPE, 2023, 'conf', 'conference-league'),
   file(EUROPE, 2024, 'conf', 'conference-league'),
   file(EUROPE, 2024, 'confq', 'conference-league', { qualifying: true }),
+]
+
+export const TABLE_FILES: { source: SourceId; path: string }[] = [
+  { source: 'schochastics', path: 'liga.csv' },
+  { source: 'schochastics', path: 'europa.csv' },
+  { source: 'wikipedia', path: 'segunda.csv' },
+  { source: 'rsssf', path: 'copa.csv' },
 ]

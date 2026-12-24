@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import correctionList from '@/data/corrections.json'
+import { loadArchive } from '@/import/archive'
 import { SOURCE_FILES } from '@/import/files'
 import { NAMES } from '@/import/names'
 import { normalise, phaseOf, type Correction } from '@/import/normalise'
@@ -13,7 +14,7 @@ const raw = SOURCE_FILES.map((file) => ({
   file,
   matches: (file.detailed ? readDetailed : readResults)(openfootball(file.path), file.path),
 }))
-const matches = normalise(raw, NAMES, corrections)
+const { matches } = loadArchive(corrections)
 const bySlug = (slug: string) => matches.find((m) => m.slug === slug)!
 
 const league = SOURCE_FILES.find((f) => f.detailed)!
@@ -65,11 +66,11 @@ test('sin zona horaria se guarda la hora impresa, no el instante', () => {
 })
 
 test('el archivo completo', () => {
-  expect(matches).toHaveLength(5467)
+  expect(matches).toHaveLength(27788)
   const betis = matches.filter((m) => [m.homeId, m.awayId].includes('betis'))
-  expect(betis).toHaveLength(601)
-  expect(matches.filter((m) => !['liga', 'segunda'].includes(m.competition))).toHaveLength(65)
-  expect(new Set(matches.map((m) => m.slug)).size).toBe(5467)
+  expect(betis).toHaveLength(3532)
+  expect(matches.filter((m) => !['liga', 'segunda'].includes(m.competition))).toHaveLength(560)
+  expect(new Set(matches.map((m) => m.slug)).size).toBe(27788)
 })
 
 test('ningún nombre impreso apunta a dos sitios', () => {
@@ -145,7 +146,31 @@ test('solo se exige conocer a los jugadores del Betis', () => {
 test('las finales corregidas son en campo neutral', () => {
   expect(bySlug('2021-22-copa-final-betis-valencia').neutral).toBe(true)
   expect(bySlug('2024-25-conference-league-final-betis-chelsea').neutral).toBe(true)
-  expect(matches.filter((m) => m.neutral)).toHaveLength(2)
+})
+
+test('una tabla trae el campo neutral y los partidos sin fecha', () => {
+  expect(bySlug('1976-77-copa-final-betis-athletic')).toMatchObject({
+    date: '1977-06-25',
+    neutral: true,
+    source: 'rsssf',
+    score: { goals: [2, 2], ninety: [1, 1], pens: [8, 7], extraTime: true },
+  })
+  expect(bySlug('1931-32-segunda-betis-atletico')).toMatchObject({
+    date: null,
+    kickoff: null,
+    matchday: null,
+    source: 'wikipedia',
+  })
+})
+
+test('la fecha de un partido sin ella se puede corregir', () => {
+  const [match] = run([{ date: null }], [correction({ field: 'date', value: '2025-08-23' })])
+  expect(match).toMatchObject({ date: '2025-08-23', kickoff: null })
+})
+
+test('una ronda desconocida en una tabla falla', () => {
+  expect(phaseOf('sf-replay', { ...cup, source: 'rsssf' })).toBe('sf-replay')
+  expect(() => phaseOf('Semifinals', { ...cup, source: 'rsssf' })).toThrow('Semifinals')
 })
 
 test('una corrección de un partido que no existe falla', () => {

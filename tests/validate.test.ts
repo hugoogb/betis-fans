@@ -57,6 +57,11 @@ test('una fecha corregida no puede salirse de la temporada', () => {
   expect(() => validate([primera], [match])).toThrow('2012-13-liga-betis-x')
 })
 
+test('un partido sin fecha pasa', () => {
+  const match = { slug: '1931-32-segunda-betis-x', season: 1931, date: null } as FinalMatch
+  expect(() => validate([primera], [match])).not.toThrow()
+})
+
 test('varios problemas salen en un solo error', () => {
   const short = { file: primera.file, matches: primera.matches.slice(1) }
   expect(() => validate([short, badGoals], [])).toThrow(/2012-13[^]*2025-26/)

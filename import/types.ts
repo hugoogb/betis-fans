@@ -1,6 +1,20 @@
-export type CompetitionId = 'liga' | 'segunda' | 'copa' | 'europa-league' | 'conference-league'
+export type CompetitionId =
+  | 'liga'
+  | 'segunda'
+  | 'copa'
+  | 'copa-liga'
+  | 'supercopa'
+  | 'champions-league'
+  | 'copa-uefa'
+  | 'recopa'
+  | 'copa-ferias'
+  | 'europa-league'
+  | 'conference-league'
+
+export type SourceId = 'openfootball' | 'schochastics' | 'wikipedia' | 'rsssf'
 
 export type SourceFile = {
+  source: SourceId
   path: string
   competition: CompetitionId
   season: number
@@ -48,13 +62,14 @@ export type RawMatch = {
   file: string
   line: number
   round: string
-  date: string
+  date: string | null
   time: string | null
   utcOffset: number | null
   home: string
   away: string
   score: Score | null
   awarded: boolean
+  neutral?: boolean
   venue: string | null
   attendance: number | null
   detail: RawDetail | null

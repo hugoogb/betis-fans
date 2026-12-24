@@ -1,9 +1,42 @@
 import { seasonLabel } from './files'
 import { personId, teamId, venueId, type Names } from './names'
-import type { CompetitionId, RawDetail, RawEvent, RawMatch, Score, Side, SourceFile } from './types'
+import type {
+  CompetitionId,
+  RawDetail,
+  RawEvent,
+  RawMatch,
+  Score,
+  Side,
+  SourceFile,
+  SourceId,
+} from './types'
 
-export type Phase =
-  'league' | 'qualifying' | 'group' | 'playoff' | 'r1' | 'r2' | 'r3' | 'r16' | 'qf' | 'sf' | 'final'
+const PHASES = [
+  'league',
+  'second-phase',
+  'promotion',
+  'qualifying',
+  'group',
+  'playoff',
+  'r1',
+  'r1-replay',
+  'r2',
+  'r2-replay',
+  'r3',
+  'r4',
+  'r5',
+  'r32',
+  'r32-replay',
+  'r16',
+  'r16-replay',
+  'qf',
+  'qf-replay',
+  'sf',
+  'sf-replay',
+  'final',
+] as const
+
+export type Phase = (typeof PHASES)[number]
 
 export type CorrectionField =
   'neutral' | 'venue' | 'date' | 'attendance' | 'homeGoals' | 'awayGoals'
@@ -23,7 +56,7 @@ export type FinalMatch = {
   season: number
   phase: Phase
   matchday: number | null
-  date: string
+  date: string | null
   localTime: string | null
   kickoff: Date | null
   homeId: string
@@ -34,6 +67,7 @@ export type FinalMatch = {
   score: Score | null
   attendance: number | null
   detail: RawDetail | null
+  source: SourceId
   sourceRef: string
 }
 
@@ -57,9 +91,12 @@ export const isLeague = ({ competition }: { competition: CompetitionId }) =>
 
 export function phaseOf(round: string, file: SourceFile): Phase {
   if (file.qualifying) return 'qualifying'
-  const phase = isLeague(file)
-    ? LEAGUE_ROUND.test(round) && 'league'
-    : CUP_ROUNDS.find(([pattern]) => pattern.test(round))?.[1]
+  const phase =
+    file.source !== 'openfootball'
+      ? PHASES.find((known) => known === round)
+      : isLeague(file)
+        ? LEAGUE_ROUND.test(round) && 'league'
+        : CUP_ROUNDS.find(([pattern]) => pattern.test(round))?.[1]
   if (!phase) throw new Error(`Ronda desconocida en ${file.path}: "${round}"`)
   return phase
 }
@@ -91,8 +128,8 @@ function missingNames(matches: RawMatch[], names: Names): string[] {
   return [...missing]
 }
 
-function instant(date: string, time: string | null, utcOffset: number | null): Date | null {
-  if (!time || utcOffset === null) return null
+function instant(date: string | null, time: string | null, utcOffset: number | null): Date | null {
+  if (!date || !time || utcOffset === null) return null
   const kickoff = new Date(`${date}T${time}:00Z`)
   kickoff.setUTCHours(kickoff.getUTCHours() - utcOffset)
   return kickoff
@@ -122,11 +159,12 @@ function toFinal(raw: RawMatch, file: SourceFile, names: Names): FinalMatch {
     homeId,
     awayId,
     venueId: raw.venue && venueId(names, raw.venue)!,
-    neutral: false,
+    neutral: raw.neutral ?? false,
     status: raw.score ? played : 'scheduled',
     score: raw.score,
     attendance: raw.attendance,
     detail: raw.detail,
+    source: file.source,
     sourceRef: `${raw.file}:${raw.line}`,
   }
 }
@@ -154,9 +192,10 @@ function correct(match: FinalMatch, { field, value }: Correction, names: Names):
       }
       return { ...match, venueId: value as string }
     case 'date': {
-      const moved = Date.parse(value as string) - Date.parse(match.date)
-      const kickoff = match.kickoff && new Date(match.kickoff.getTime() + moved)
-      return { ...match, date: value as string, kickoff }
+      const date = value as string
+      if (!match.date || !match.kickoff) return { ...match, date }
+      const moved = Date.parse(date) - Date.parse(match.date)
+      return { ...match, date, kickoff: new Date(match.kickoff.getTime() + moved) }
     }
     default:
       throw new Error(`Campo desconocido en la corrección de ${match.slug}: ${field}`)

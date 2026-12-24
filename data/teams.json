@@ -460,5 +460,707 @@
     "name": "Zenit",
     "country": "RUS",
     "printed": ["Zenit St. Petersburg"]
+  },
+  {
+    "id": "ad-almeria",
+    "name": "AD Almería",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "ad-ceuta",
+    "name": "AD Ceuta",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "alcoyano",
+    "name": "Alcoyano",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "algeciras",
+    "name": "Algeciras",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "alicante-cf",
+    "name": "Alicante CF",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "antoniano",
+    "name": "Antoniano",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "arenas",
+    "name": "Arenas",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "atletico-ceuta",
+    "name": "Atlético Ceuta",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "atletico-tetuan",
+    "name": "Atlético de Tetuán",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "atletico-madrileno",
+    "name": "Atlético Madrileño",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "atletico-marbella",
+    "name": "Atlético Marbella",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "aviles",
+    "name": "Avilés",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "badajoz",
+    "name": "Badajoz",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "badalona",
+    "name": "Badalona",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "barakaldo",
+    "name": "Barakaldo",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "benidorm",
+    "name": "Benidorm",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "bermeo",
+    "name": "Bermeo",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "bilbao-athletic",
+    "name": "Bilbao Athletic",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "binefar",
+    "name": "Binéfar",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "burgos",
+    "name": "Burgos",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "calahorra",
+    "name": "Calahorra",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cartagena",
+    "name": "Cartagena",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cartagena-fc",
+    "name": "Cartagena FC",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "castellon",
+    "name": "Castellón",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "castilla",
+    "name": "Castilla",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cd-alcala",
+    "name": "CD Alcalá",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cd-logrones",
+    "name": "CD Logroñés",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cd-logrono",
+    "name": "CD Logroño",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cd-malaga",
+    "name": "CD Málaga",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cd-ourense",
+    "name": "CD Ourense",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "moscardo",
+    "name": "Colonia Moscardó",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "compostela",
+    "name": "Compostela",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "condal",
+    "name": "Condal",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "constancia",
+    "name": "Constancia",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cordoba",
+    "name": "Córdoba",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cp-merida",
+    "name": "CP Mérida",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "cultural-leonesa",
+    "name": "Cultural Leonesa",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "ecija",
+    "name": "Écija",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "ilicitano",
+    "name": "Elche Ilicitano",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "eldense",
+    "name": "Eldense",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "espana-tanger",
+    "name": "España de Tánger",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "europa",
+    "name": "Europa",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "extremadura",
+    "name": "Extremadura",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "figueres",
+    "name": "Figueres",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "getafe-deportivo",
+    "name": "Getafe Deportivo",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "gimnastic",
+    "name": "Gimnàstic",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "gramenet",
+    "name": "Gramenet",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "hercules",
+    "name": "Hércules",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "iberia",
+    "name": "Iberia",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "indautxu",
+    "name": "Indautxu",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "jaen",
+    "name": "Jaén",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "jerez-caballeros",
+    "name": "Jerez de los Caballeros",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "jerez-industrial",
+    "name": "Jerez Industrial",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "langreo",
+    "name": "Langreo",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "linares",
+    "name": "Linares",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "linense",
+    "name": "Linense",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "lleida",
+    "name": "Lleida",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "lleida-esportiu",
+    "name": "Lleida Esportiu",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "mensajero",
+    "name": "Mensajero",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "mestalla",
+    "name": "Mestalla",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "murcia",
+    "name": "Murcia",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "ontinyent",
+    "name": "Ontinyent",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "palamos",
+    "name": "Palamós",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "palencia",
+    "name": "Palencia",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "patria",
+    "name": "Patria",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "plus-ultra",
+    "name": "Plus Ultra",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "poli-ejido",
+    "name": "Polideportivo Ejido",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "pontevedra",
+    "name": "Pontevedra",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "portugalete",
+    "name": "Portugalete",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "puente-genil",
+    "name": "Puente Genil",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "puertollano",
+    "name": "Puertollano",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "racing-ferrol",
+    "name": "Racing de Ferrol",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "racing-madrid",
+    "name": "Racing de Madrid",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "rcd-cordoba",
+    "name": "RCD Córdoba",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "real-burgos",
+    "name": "Real Burgos",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "real-union",
+    "name": "Real Unión",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "rsd-alcala",
+    "name": "RSD Alcalá",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "salamanca",
+    "name": "Salamanca",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "san-fernando",
+    "name": "San Fernando",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "sd-ceuta",
+    "name": "SD Ceuta",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "sestao",
+    "name": "Sestao",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "sporting-atletico",
+    "name": "Sporting Atlético",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "terrassa",
+    "name": "Terrassa",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "toledo",
+    "name": "Toledo",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "universidad-las-palmas",
+    "name": "Universidad de Las Palmas",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "valdemoro",
+    "name": "Valdemoro",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "villarreal-b",
+    "name": "Villarreal B",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "xerez",
+    "name": "Xerez",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "xerez-fc",
+    "name": "Xerez FC",
+    "country": "ESP",
+    "printed": []
+  },
+  {
+    "id": "anderlecht",
+    "name": "Anderlecht",
+    "country": "BEL",
+    "printed": []
+  },
+  {
+    "id": "auxerre",
+    "name": "Auxerre",
+    "country": "FRA",
+    "printed": []
+  },
+  {
+    "id": "az",
+    "name": "AZ Alkmaar",
+    "country": "NED",
+    "printed": []
+  },
+  {
+    "id": "benfica",
+    "name": "Benfica",
+    "country": "POR",
+    "printed": []
+  },
+  {
+    "id": "bologna",
+    "name": "Bolonia",
+    "country": "ITA",
+    "printed": []
+  },
+  {
+    "id": "bvsc",
+    "name": "BVSC Budapest",
+    "country": "HUN",
+    "printed": []
+  },
+  {
+    "id": "dinamo-moscu",
+    "name": "Dinamo de Moscú",
+    "country": "RUS",
+    "printed": []
+  },
+  {
+    "id": "dudelange",
+    "name": "Dudelange",
+    "country": "LUX",
+    "printed": []
+  },
+  {
+    "id": "fenerbahce",
+    "name": "Fenerbahçe",
+    "country": "TUR",
+    "printed": []
+  },
+  {
+    "id": "girondins",
+    "name": "Girondins de Burdeos",
+    "country": "FRA",
+    "printed": []
+  },
+  {
+    "id": "jablonec",
+    "name": "Jablonec",
+    "country": "CZE",
+    "printed": []
+  },
+  {
+    "id": "kaiserslautern",
+    "name": "Kaiserslautern",
+    "country": "GER",
+    "printed": []
+  },
+  {
+    "id": "liverpool",
+    "name": "Liverpool",
+    "country": "ENG",
+    "printed": []
+  },
+  {
+    "id": "lokomotive-leipzig",
+    "name": "Lokomotive Leipzig",
+    "country": "GER",
+    "printed": []
+  },
+  {
+    "id": "milan",
+    "name": "Milan",
+    "country": "ITA",
+    "printed": []
+  },
+  {
+    "id": "monaco",
+    "name": "Mónaco",
+    "country": "MON",
+    "printed": []
+  },
+  {
+    "id": "olympiacos",
+    "name": "Olympiacos",
+    "country": "GRE",
+    "printed": []
+  },
+  {
+    "id": "lyon",
+    "name": "Olympique de Lyon",
+    "country": "FRA",
+    "printed": []
+  },
+  {
+    "id": "rennes",
+    "name": "Rennes",
+    "country": "FRA",
+    "printed": []
+  },
+  {
+    "id": "rijeka",
+    "name": "Rijeka",
+    "country": "CRO",
+    "printed": []
+  },
+  {
+    "id": "rubin-kazan",
+    "name": "Rubin Kazán",
+    "country": "RUS",
+    "printed": []
+  },
+  {
+    "id": "stade-francais",
+    "name": "Stade Français",
+    "country": "FRA",
+    "printed": []
+  },
+  {
+    "id": "steaua",
+    "name": "Steaua de Bucarest",
+    "country": "ROU",
+    "printed": []
+  },
+  {
+    "id": "craiova",
+    "name": "Universitatea Craiova",
+    "country": "ROU",
+    "printed": []
+  },
+  {
+    "id": "vejle",
+    "name": "Vejle",
+    "country": "DEN",
+    "printed": []
+  },
+  {
+    "id": "viktoria-zizkov",
+    "name": "Viktoria Žižkov",
+    "country": "CZE",
+    "printed": []
+  },
+  {
+    "id": "willem-ii",
+    "name": "Willem II",
+    "country": "NED",
+    "printed": []
+  },
+  {
+    "id": "zimbru",
+    "name": "Zimbru Chisináu",
+    "country": "MDA",
+    "printed": []
   }
 ]
