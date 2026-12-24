@@ -1,7 +1,8 @@
-import { eq, sql, type SQL } from 'drizzle-orm'
+import { desc, eq, sql, type SQL } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import { betisMatch, competition, season, team } from '@/db/schema'
 import type { Database } from '@/db/types'
+import { PHASES } from '@/import/phases'
 
 export type Summary = {
   played: number
@@ -12,15 +13,23 @@ export type Summary = {
   goalsAgainst: number
 }
 
-export type Group = 'Liga' | 'Copa' | 'Europa'
+export type Group = 'Liga' | 'Copa' | 'Europa' | 'Copa de la Liga' | 'Supercopa'
 export type Coverage = { group: Group; from: string; to: string }
 
-export const GROUPS: Group[] = ['Liga', 'Copa', 'Europa']
+const GROUPS: Group[] = ['Liga', 'Copa', 'Europa', 'Copa de la Liga', 'Supercopa']
 
-export const groupOf = (competitionId: string): Group => {
-  if (competitionId === 'liga' || competitionId === 'segunda') return 'Liga'
-  return competitionId === 'copa' ? 'Copa' : 'Europa'
+const SPANISH: Record<string, Group> = {
+  liga: 'Liga',
+  segunda: 'Liga',
+  copa: 'Copa',
+  'copa-liga': 'Copa de la Liga',
+  supercopa: 'Supercopa',
 }
+
+export const groupOf = (competitionId: string): Group => SPANISH[competitionId] ?? 'Europa'
+
+// Para ordenar: primero la liga y al final los torneos cortos.
+export const groupRank = (competitionId: string) => GROUPS.indexOf(groupOf(competitionId))
 
 export const home = alias(team, 'home')
 export const away = alias(team, 'away')
@@ -67,6 +76,33 @@ export const matchRows = (db: Database) =>
     .innerJoin(season, eq(season.id, betisMatch.seasonId))
     .innerJoin(home, eq(home.id, betisMatch.homeId))
     .innerJoin(away, eq(away.id, betisMatch.awayId))
+
+const phaseRank = sql`array_position(ARRAY[${sql.join(
+  PHASES.map((phase) => sql`${phase}`),
+  sql`, `,
+)}]::text[], ${betisMatch.phase})`
+
+const undated = sql`${betisMatch.playedOn} IS NULL`
+
+// Sin fecha no se sabe el orden de juego: esos partidos cierran su temporada, por rival.
+export const newestFirst = [
+  desc(betisMatch.seasonId),
+  undated,
+  desc(betisMatch.playedOn),
+  betisMatch.competitionId,
+  desc(phaseRank),
+  betisMatch.rivalId,
+  desc(betisMatch.atHome),
+]
+
+// Dentro de una competición, las rondas van en orden aunque falte alguna fecha.
+export const byRound = [
+  phaseRank,
+  undated,
+  betisMatch.playedOn,
+  betisMatch.rivalId,
+  desc(betisMatch.atHome),
+]
 
 export type MatchRow = Awaited<ReturnType<typeof matchRows>>[number]
 

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Balance } from '@/components/Balance'
 import { Cobertura } from '@/components/Cobertura'
 import { ListaPartidos } from '@/components/FilaPartido'
+import { NotaSinFecha } from '@/components/NotaSinFecha'
 import { Pagina } from '@/components/Pagina'
 import { Vacio } from '@/components/Vacio'
 import { db } from '@/lib/db'
@@ -85,6 +86,9 @@ export default async function PartidosPage({ searchParams }: { searchParams: Pro
       <div className="mt-10">
         <Balance summary={summary} />
       </div>
+      <NotaSinFecha rows={rows}>
+        No sabemos la fecha de algunos partidos. Van al final de su temporada, sin orden de juego.
+      </NotaSinFecha>
       {rows.length ? (
         <ListaPartidos rows={rows} />
       ) : (
@@ -92,7 +96,12 @@ export default async function PartidosPage({ searchParams }: { searchParams: Pro
       )}
 
       {pages > 1 && (
-        <nav aria-label="Páginas" className="mt-6 flex items-center gap-6">
+        <nav aria-label="Páginas" className="mt-6 flex flex-wrap items-center gap-x-6">
+          {page > 2 && (
+            <Link href={address(filters, 1)} className="enlace inline-flex min-h-11 items-center">
+              Primera
+            </Link>
+          )}
           {page > 1 && (
             <Link
               href={address(filters, page - 1)}
@@ -110,6 +119,14 @@ export default async function PartidosPage({ searchParams }: { searchParams: Pro
               className="enlace inline-flex min-h-11 items-center"
             >
               Más antiguos
+            </Link>
+          )}
+          {page < pages - 1 && (
+            <Link
+              href={address(filters, pages)}
+              className="enlace inline-flex min-h-11 items-center"
+            >
+              Última
             </Link>
           )}
         </nav>

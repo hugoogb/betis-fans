@@ -5,9 +5,12 @@ const PAGES = [
   '/',
   '/partidos',
   '/partidos/2025-26-liga-betis-athletic',
+  '/partidos?rival=valencia&pagina=2',
   '/partidos/2012-13-liga-athletic-betis',
+  '/partidos/1976-77-copa-qf-hercules-betis',
   '/temporadas',
   '/temporadas/2021-22',
+  '/temporadas/1955-56',
   '/rivales',
   '/rivales/sevilla',
   '/copa-2022',
@@ -72,7 +75,7 @@ test.describe('sin JavaScript', () => {
   })
 })
 
-for (const path of ['/partidos/nada', '/temporadas/1990-91', '/rivales/nadie', '/vitrina/1990']) {
+for (const path of ['/partidos/nada', '/temporadas/1950-51', '/rivales/nadie', '/vitrina/1990']) {
   test(`no existe: ${path}`, async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(404)
     await expect(page.locator('h1')).toHaveText('No encontramos esta página.')

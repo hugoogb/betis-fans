@@ -1,6 +1,6 @@
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import type { PgTable } from 'drizzle-orm/pg-core'
-import { beforeEach, expect, test } from 'vitest'
+import { beforeEach, expect, inject, test } from 'vitest'
 import {
   betisMatch,
   competition,
@@ -24,10 +24,12 @@ import { loadArchive, type Archive } from '@/import/archive'
 import type { FinalMatch } from '@/import/normalise'
 import { SOURCES } from '@/import/sources'
 import { writeArchive } from '@/import/write'
+import { openArchive } from './archive-db'
 import { createTestDb } from './db'
 
 const ALAVES = '2025-26-liga-betis-alaves'
-// Solo la carga y la repetición necesitan todas las temporadas; el resto va mucho más rápido con estas.
+// La carga y la repetición parten de la importación completa que comparten todas las pruebas.
+// El resto va mucho más rápido con estas temporadas.
 const recent = ({ matches, corrections, names }: Archive): Archive => ({
   names,
   matches: matches.filter((m) => m.season >= 2021),
@@ -106,7 +108,8 @@ const points = async () => {
 }
 
 test('carga el archivo completo', async () => {
-  const report = await writeArchive(db, complete)
+  db = await openArchive()
+  const report = inject('report')
   expect(await balance()).toEqual({
     played: 3532,
     won: 1433,
@@ -197,7 +200,7 @@ test('guarda la prórroga y la tanda aparte', async () => {
 })
 
 test('importar dos veces deja lo mismo', async () => {
-  await writeArchive(db, complete)
+  db = await openArchive()
   const first = await contents()
   const report = await writeArchive(db, complete)
   expect(await contents()).toEqual(first)

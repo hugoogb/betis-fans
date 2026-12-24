@@ -5,6 +5,7 @@ import { cache } from 'react'
 import { Balance } from '@/components/Balance'
 import { Cobertura } from '@/components/Cobertura'
 import { ListaPartidos } from '@/components/FilaPartido'
+import { NotaSinFecha } from '@/components/NotaSinFecha'
 import { Pagina } from '@/components/Pagina'
 import { MarcoTabla } from '@/components/Tabla'
 import { db } from '@/lib/db'
@@ -69,7 +70,7 @@ export default async function RivalPage({ params }: Props) {
           <p>Los partidos en campo neutral solo cuentan en el total.</p>
         )}
         {matches.some((m) => m.homePens !== null) && (
-          <p>Una tanda de penaltis cuenta como empate.</p>
+          <p>Los penaltis no cambian el resultado: cuenta el marcador del partido.</p>
         )}
       </div>
 
@@ -87,6 +88,9 @@ export default async function RivalPage({ params }: Props) {
       )}
       <section className="mt-12">
         <h2>Todos los partidos</h2>
+        <NotaSinFecha rows={matches}>
+          No sabemos la fecha de algunos partidos. Van al final de su temporada, sin orden de juego.
+        </NotaSinFecha>
         <ListaPartidos rows={matches} />
         <Link
           href={`/partidos?rival=${found.id}`}

@@ -26,7 +26,8 @@ Only results were taken from schochastics. Its goalscorers and cards were left o
 - The seasons in Tercera (1947-48 to 1953-54), the Copa before 1925-26, the regional championships and the
   promotion play-offs between divisions.
 - Segunda before 2014-15 has no dates. No match before 2012-13 has a matchday, scorers, line-ups or attendance.
-- Seven ties decided on penalties have no shoot-out score. The winner is in `note`.
+- Seven ties decided on penalties have no shoot-out score. The winner is in `note`, and in
+  `penaltis.json` for the website.
 - 1931-32 Segunda leaves out CE Europa, who withdrew and had their results annulled.
 - 1979-80 Primera has two odd games: CD Málaga–AD Almería was awarded without being played, and both clubs lost
   points over CD Málaga–Salamanca (0-3).

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { NotaFuente } from '@/components/NotaFuente'
-
+import penaltis from '@/data/penaltis.json'
 import { db } from '@/lib/db'
 import { matchDetail, type MatchDetail, type MatchEvent, type Player } from '@/lib/queries/matches'
 import { fechaCorta, fechaLarga, minuto, nombreFase, numero, RESULTADO } from '@/lib/texto'
@@ -26,7 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function tanda(m: MatchDetail) {
-  if (m.homePens === null || m.awayPens === null) return null
+  if (m.homePens === null || m.awayPens === null) {
+    // De algunas tandas solo se sabe quién las ganó.
+    const known = penaltis.find(({ match }) => match === m.slug)
+    if (!known) return null
+    const { name } = known.winner === m.home.id ? m.home : m.away
+    return `El ${name} ganó en los penaltis; no sabemos el resultado de la tanda`
+  }
   const winner = m.homePens > m.awayPens ? m.home : m.away
   const [high, low] = [m.homePens, m.awayPens].sort((a, b) => b - a)
   return `El ${winner.name} ganó ${high}-${low} en los penaltis`
@@ -97,13 +103,16 @@ export default async function PartidoPage({ params }: Props) {
   if (!m) notFound()
   const rival = m.atHome ? m.away : m.home
   const pens = tanda(m)
+  const phase = nombreFase(m)
+  const onlyScore = !m.goals.length && !m.cards.length && !m.lineups.home.length
 
   return (
     <article className="px-margen pt-8 pb-20 md:pt-12">
       <div className="bg-superficie shadow-[0_10px_30px_rgb(3_40_20/0.12)] md:grid md:grid-cols-[1fr_18rem]">
         <div className="px-5 py-8 md:px-10 md:py-12">
           <p>
-            {m.competition}, {nombreFase(m.phase, m.matchday)}
+            {m.competition}
+            {phase && `, ${phase}`}
           </p>
           <h1 className="mt-5 grid items-center gap-x-8 gap-y-3 text-[clamp(1.7rem,4vw,2.8rem)] md:grid-cols-[1fr_auto_1fr]">
             <span className="min-w-0 wrap-break-word md:text-right">{m.home.name}</span>{' '}
@@ -123,7 +132,8 @@ export default async function PartidoPage({ params }: Props) {
           <div>
             <dt className="sr-only">Resultado</dt>
             <dd className="font-display text-3xl font-black">
-              {pens ? `${RESULTADO.draw} y penaltis` : m.result && RESULTADO[m.result]}
+              {m.result && RESULTADO[m.result]}
+              {pens && ' y penaltis'}
             </dd>
           </div>
           <div>
@@ -149,7 +159,10 @@ export default async function PartidoPage({ params }: Props) {
         </dl>
       </div>
 
-      <div className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
+      {onlyScore && (
+        <p className="mt-12">No tenemos goleadores, tarjetas ni alineaciones de este partido.</p>
+      )}
+      <div className="mt-12 grid gap-x-16 gap-y-12 empty:hidden md:grid-cols-2">
         {m.goals.length > 0 && (
           <section>
             <h2>Goles</h2>
@@ -187,7 +200,7 @@ export default async function PartidoPage({ params }: Props) {
                 href={`/partidos/${m.previous.slug}`}
                 className="enlace inline-flex min-h-11 items-center"
               >
-                Partido anterior: {m.previous.label}
+                Partido anterior{m.previous.gap && ' con fecha'}: {m.previous.label}
               </Link>
             </li>
           )}
@@ -197,7 +210,7 @@ export default async function PartidoPage({ params }: Props) {
                 href={`/partidos/${m.next.slug}`}
                 className="enlace inline-flex min-h-11 items-center"
               >
-                Partido siguiente: {m.next.label}
+                Partido siguiente{m.next.gap && ' con fecha'}: {m.next.label}
               </Link>
             </li>
           )}

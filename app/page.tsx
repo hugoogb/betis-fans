@@ -8,7 +8,7 @@ import { Telon } from '@/features/banner/Telon'
 import { db } from '@/lib/db'
 import type { MatchRow } from '@/lib/queries/common'
 import { listMatches } from '@/lib/queries/matches'
-import { season, seasons } from '@/lib/queries/seasons'
+import { season, seasons, withLeague } from '@/lib/queries/seasons'
 import { aniversarios } from '@/lib/queries/today'
 import { diaYMes } from '@/lib/texto'
 import patio from '@/public/patio.jpg'
@@ -32,7 +32,8 @@ export default async function HomePage() {
     seasons(db),
     aniversarios(db, hoyEnSevilla()),
   ])
-  const current = all.at(-1)
+  const leagues = withLeague(all)
+  const current = leagues.at(-1)
   const last = current && (await season(db, current.label))
   const [memory, ...others] = memories
 
@@ -111,9 +112,11 @@ export default async function HomePage() {
       )}
 
       <section className="px-margen pb-[clamp(56px,9vw,120px)]">
-        <h2>{all.length} temporadas, una barra cada una</h2>
-        <p className="mt-3 mb-6">Cuanto más alta, mejor puesto. Toca una para verla entera.</p>
-        <BarrasTemporadas rows={all} />
+        <h2>{leagues.length} temporadas de Liga, una barra cada una</h2>
+        <p className="mt-3 mb-6">
+          Cuanto más alta, mejor puesto. Toca una para verla entera y desliza para ver las antiguas.
+        </p>
+        <BarrasTemporadas rows={leagues} />
       </section>
     </>
   )

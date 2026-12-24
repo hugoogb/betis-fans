@@ -1,0 +1,9 @@
+[
+  { "match": "1970-71-copa-r32-espanyol-betis", "winner": "betis" },
+  { "match": "1972-73-copa-r5-betis-sant-andreu", "winner": "betis" },
+  { "match": "1976-77-copa-qf-hercules-betis", "winner": "betis" },
+  { "match": "1982-83-copa-liga-r1-cd-malaga-betis", "winner": "cd-malaga" },
+  { "match": "1983-84-copa-liga-r1-betis-sporting-atletico", "winner": "betis" },
+  { "match": "1986-87-copa-r4-atletico-marbella-betis", "winner": "betis" },
+  { "match": "1988-89-copa-r16-betis-cadiz", "winner": "cadiz" }
+]

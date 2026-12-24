@@ -14,12 +14,14 @@
     {
       "year": "1931",
       "title": "Primera final de Copa",
-      "text": "Es el primer equipo del sur que llega a la final de la Copa de España."
+      "text": "Es el primer equipo del sur que llega a la final de la Copa de España.",
+      "link": ["/partidos/1930-31-copa-final-athletic-betis", "Ver la final"]
     },
     {
       "year": "1932",
       "title": "Ascenso a Primera",
-      "text": "El 3 de abril gana la Segunda División. Es el primer club andaluz que sube a Primera."
+      "text": "El 3 de abril gana la Segunda División. Es el primer club andaluz que sube a Primera.",
+      "link": ["/temporadas/1931-32", "Ver la temporada"]
     },
     {
       "year": "1935",
@@ -30,17 +32,20 @@
     {
       "year": "1947",
       "title": "A Tercera",
-      "text": "El 13 de abril pierde en Santander, donde había ganado la Liga, y baja a Tercera. Pasará allí siete años."
+      "text": "El 13 de abril pierde en Santander, donde había ganado la Liga, y baja a Tercera. Pasará allí siete años.",
+      "link": ["/temporadas/1946-47", "Ver la temporada"]
     },
     {
       "year": "1954",
       "title": "Vuelta a Segunda",
-      "text": "De aquellos años quedan las «marchas verdes» en los desplazamientos y el «¡Viva er Beti manque pierda!»."
+      "text": "De aquellos años quedan las «marchas verdes» en los desplazamientos y el «¡Viva er Beti manque pierda!».",
+      "link": ["/temporadas/1954-55", "Ver la temporada"]
     },
     {
       "year": "1958",
       "title": "Vuelta a Primera",
-      "text": "Con Benito Villamarín de presidente, regresa quince años después y gana 2-4 en el primer partido oficial del nuevo campo del Sevilla."
+      "text": "Con Benito Villamarín de presidente, regresa quince años después y gana 2-4 en el primer partido oficial del nuevo campo del Sevilla.",
+      "link": ["/partidos/1958-59-liga-sevilla-betis", "Ver el partido"]
     },
     {
       "year": "1977",
@@ -56,7 +61,8 @@
     {
       "year": "1997",
       "title": "Final de Copa",
-      "text": "Pierde ante el Barcelona en la prórroga, con goles béticos de Alfonso y Finidi."
+      "text": "Pierde ante el Barcelona en la prórroga, con goles béticos de Alfonso y Finidi.",
+      "link": ["/partidos/1996-97-copa-final-barcelona-betis", "Ver la final"]
     },
     {
       "year": "2005",
@@ -67,7 +73,8 @@
     {
       "year": "2009",
       "title": "El 15-J",
-      "text": "Quince días después de bajar a Segunda, más de 65.000 béticos se manifiestan para pedir un cambio en el club."
+      "text": "Quince días después de bajar a Segunda, más de 65.000 béticos se manifiestan para pedir un cambio en el club.",
+      "link": ["/temporadas/2008-09", "Ver la temporada"]
     },
     {
       "year": "2015",

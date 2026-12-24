@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { MatchRow } from '@/lib/queries/common'
-import { fechaLarga, nombreFase } from '@/lib/texto'
+import { competicionYFase, fechaLarga } from '@/lib/texto'
 
 // Un partido como entrada de papel, con las muescas del corte.
 export function Entrada({ titulo, row }: { titulo: string; row: MatchRow }) {
@@ -15,7 +15,7 @@ export function Entrada({ titulo, row }: { titulo: string; row: MatchRow }) {
           {row.home.name} - {row.away.name}
         </span>{' '}
         <span className="block text-[0.95rem]">
-          {row.competition}, {nombreFase(row.phase, row.matchday).toLowerCase()}
+          {competicionYFase(row)}
           <br />
           {row.date && fechaLarga(row.date)}
         </span>

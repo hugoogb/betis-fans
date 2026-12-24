@@ -1,7 +1,7 @@
 import { and, desc, eq, sql } from 'drizzle-orm'
 import { betisMatch, competition, team } from '@/db/schema'
 import type { Database } from '@/db/types'
-import { matchRows, summaryColumns, type MatchRow, type Summary } from './common'
+import { matchRows, newestFirst, summaryColumns, type MatchRow, type Summary } from './common'
 
 export type RivalRow = Summary & { id: string; name: string }
 export type RivalDetail = {
@@ -28,7 +28,7 @@ export async function rival(db: Database, id: string): Promise<RivalDetail | nul
   const against = eq(betisMatch.rivalId, id)
   const matches = await matchRows(db)
     .where(against)
-    .orderBy(desc(betisMatch.playedOn), betisMatch.slug)
+    .orderBy(...newestFirst)
   if (!matches.length) return null
 
   const at = (atHome: boolean) =>

@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, lt, or, type SQL } from 'drizzle-orm'
+import { and, asc, between, desc, eq, gt, isNull, lt, or, type SQL } from 'drizzle-orm'
 import {
   betisMatch,
   competition,
@@ -15,7 +15,7 @@ import {
 } from '@/db/schema'
 import type { Database } from '@/db/types'
 import { nombreLegible } from '@/lib/texto'
-import { matchRows, summaryColumns, type MatchRow, type Summary } from './common'
+import { matchRows, newestFirst, summaryColumns, type MatchRow, type Summary } from './common'
 
 const PAGE_SIZE = 50
 
@@ -105,7 +105,7 @@ export async function listMatches(
   const current = Math.min(page, pages)
   const rows = await matchRows(db)
     .where(where)
-    .orderBy(desc(betisMatch.playedOn), betisMatch.slug)
+    .orderBy(...newestFirst)
     .limit(PAGE_SIZE)
     .offset((current - 1) * PAGE_SIZE)
   return { rows, summary, page: current, pages }
@@ -126,7 +126,8 @@ export type MatchEvent = {
   name: string
   teamId: string
 }
-export type Neighbour = { slug: string; label: string } | null
+// Con `gap`, entre los dos puede haber partidos sin fecha.
+export type Neighbour = { slug: string; label: string; gap: boolean } | null
 export type MatchDetail = MatchRow & {
   localTime: string | null
   venue: { name: string; city: string } | null
@@ -161,7 +162,15 @@ async function neighbour(db: Database, row: MatchRow, side: 'previous' | 'next')
     )
     .orderBy(order(betisMatch.playedOn), order(betisMatch.slug))
     .limit(1)
-  return found ? { slug: found.slug, label: `${found.home.name} - ${found.away.name}` } : null
+  if (!found) return null
+  const [first, last] = [row.seasonId, found.seasonId].sort((a, b) => a - b)
+  const undated = await db
+    .select({ id: betisMatch.id })
+    .from(betisMatch)
+    .where(and(isNull(betisMatch.playedOn), between(betisMatch.seasonId, first, last)))
+    .limit(1)
+  const label = `${found.home.name} - ${found.away.name}`
+  return { slug: found.slug, label, gap: undated.length > 0 }
 }
 
 export async function matchDetail(db: Database, slug: string): Promise<MatchDetail | null> {

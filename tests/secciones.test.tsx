@@ -1,6 +1,6 @@
 import { beforeAll, expect, test, vi } from 'vitest'
 import type { Database } from '@/db/types'
-import { createArchiveDb } from './archive-db'
+import { openArchive } from './archive-db'
 import { renderPage, textOf } from './pages'
 
 const state = vi.hoisted(() => ({ db: undefined as unknown }))
@@ -22,11 +22,12 @@ import historia from '@/data/historia.json'
 import trophies from '@/data/trophies.json'
 import { matchDetail } from '@/lib/queries/matches'
 import { player, squad } from '@/lib/queries/people'
+import { season } from '@/lib/queries/seasons'
 import { homeAt } from '@/lib/queries/venues'
 
 let db: Database
 beforeAll(async () => {
-  db = await createArchiveDb()
+  db = await openArchive()
   state.db = db
 })
 
@@ -70,8 +71,9 @@ test('la historia va en orden y sus enlaces a partidos existen', async () => {
   const years = historia.entries.map((entry) => Number(entry.year))
   expect(years).toEqual(years.toSorted((a, b) => a - b))
   for (const { link } of historia.entries) {
-    const slug = link?.[0].match(/^\/partidos\/(.+)$/)?.[1]
-    if (slug) expect(await matchDetail(db, slug)).not.toBeNull()
+    const [, section, id] = link?.[0].match(/^\/(partidos|temporadas)\/(.+)$/) ?? []
+    if (section === 'partidos') expect(await matchDetail(db, id)).not.toBeNull()
+    if (section === 'temporadas') expect(await season(db, id)).not.toBeNull()
   }
   expect(textOf(await renderPage(Promise.resolve(HistoriaPage())))).toContain('1907')
 })
@@ -84,15 +86,27 @@ test('los cuatro títulos, con sus fuentes', async () => {
     expect(sources.length).toBeGreaterThan(1)
   }
   const page = (ano: string) => renderPage(TrofeoPage({ params: Promise.resolve({ ano }) }))
-  // Solo 2022 tiene su temporada en el archivo.
-  expect(await page('2022')).toContain('href="/temporadas/2021-22"')
-  expect(await page('1977')).not.toContain('href="/temporadas')
+  expect(await page('2022')).toContain('href="/copa-2022"')
+  const final = await page('1977')
+  expect(final).toContain('href="/partidos/1976-77-copa-final-betis-athletic"')
+  expect(final).toContain('href="/temporadas/1976-77"')
+  for (const { match, season: label } of trophies) {
+    expect((await matchDetail(db, match))?.season).toBe(label)
+  }
   await expect(page('1990')).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404')
 })
 
 test('fuentes y enlaces', async () => {
   const text = textOf(await renderPage(FuentesPage()))
-  for (const part of ['openfootball', 'CC0-1.0', 'Liga de 2012-13 a 2025-26', 'RSSSF']) {
+  for (const part of [
+    'CC0-1.0',
+    'David Schoch',
+    'ODC-By-1.0',
+    'CC-BY-SA-4.0',
+    'Los 74 artículos de Wikipedia',
+    'José Vicente Tejedor Carnicero',
+    'Liga de 1928-29 a 2025-26',
+  ]) {
     expect(text).toContain(part)
   }
   expect(await renderPage(Promise.resolve(EnlacesPage()))).toContain('realbetisbalompie.es')
