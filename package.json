@@ -13,8 +13,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "format": "prettier --write app db import lib tests \"data/*.json\" \"*.{ts,mjs,json}\"",
-    "format:check": "prettier --check app db import lib tests \"data/*.json\" \"*.{ts,mjs,json}\"",
+    "format": "prettier --write app components db import lib tests \"data/*.json\" \"*.{ts,mjs,json}\"",
+    "format:check": "prettier --check app components db import lib tests \"data/*.json\" \"*.{ts,mjs,json}\"",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=.env db/migrate.ts",
     "db:import": "tsx --env-file-if-exists=.env import/run.ts"
