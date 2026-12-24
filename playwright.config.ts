@@ -13,7 +13,10 @@ const server = (port: number, databaseUrl: string) => ({
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
-  workers: 4,
+  // Sin tarjeta gráfica, como en CI, el patio en 3D lo dibuja el procesador y tarda.
+  workers: 2,
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
   forbidOnly: !!process.env.CI,
   retries: 0,
   use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:3100' },
