@@ -1,0 +1,70 @@
+[
+  {
+    "year": 1935,
+    "season": "1934-35",
+    "title": "Liga 1934-35",
+    "result": "Racing 0-5 Betis",
+    "summary": "El Betis ganó en Santander en la última jornada y terminó un punto por encima del Madrid.",
+    "facts": [
+      ["Fecha", "28 de abril de 1935"],
+      ["Puntos", "34 en 22 partidos"],
+      ["Balance", "15 ganados, 4 empatados, 3 perdidos"],
+      ["Entrenador", "Patrick O'Connell"]
+    ],
+    "sources": [
+      ["Real Betis", "https://realbetisbalompie.es/club/la-historia"],
+      ["Wikipedia", "https://es.wikipedia.org/wiki/Primera_División_de_España_1934-35"]
+    ]
+  },
+  {
+    "year": 1977,
+    "season": "1976-77",
+    "title": "Copa del Rey 1977",
+    "result": "Betis 2-2 Athletic, 8-7 en penaltis",
+    "summary": "López empató dos veces, la segunda en la prórroga. Esnaola paró el último penalti, que lanzó el otro portero, Iribar.",
+    "facts": [
+      ["Fecha", "25 de junio de 1977"],
+      ["Estadio", "Vicente Calderón, Madrid"],
+      ["Entrenador", "Rafael Iriondo"]
+    ],
+    "sources": [
+      ["RFEF", "https://rfef.es/es/noticias/se-cumplen-40-anos-de-la-actual-copa-de-sm-el-rey"],
+      ["RSSSF, Carles Lozano Ferrer", "https://rsssf.org/tabless/spancup1977.html"]
+    ]
+  },
+  {
+    "year": 2005,
+    "season": "2004-05",
+    "title": "Copa del Rey 2005",
+    "result": "Osasuna 1-2 Betis, en la prórroga",
+    "summary": "Marcó Oliveira, empató Aloisi y Dani decidió la final en la prórroga.",
+    "facts": [
+      ["Fecha", "11 de junio de 2005"],
+      ["Estadio", "Vicente Calderón, Madrid"],
+      ["Entrenador", "Lorenzo Serra Ferrer"]
+    ],
+    "sources": [
+      [
+        "Última Hora",
+        "https://www.ultimahora.es/deportes/otros-deportes/2005/06/12/597493/betis-levanta-copa.html"
+      ],
+      ["Real Betis", "https://realbetisbalompie.es/club/la-historia"]
+    ]
+  },
+  {
+    "year": 2022,
+    "season": "2021-22",
+    "title": "Copa del Rey 2022",
+    "result": "Betis 1-1 Valencia, 5-4 en penaltis",
+    "summary": "Borja Iglesias adelantó al Betis en Sevilla y Hugo Duro empató. Juan Miranda marcó el penalti decisivo.",
+    "facts": [
+      ["Fecha", "23 de abril de 2022"],
+      ["Estadio", "La Cartuja, Sevilla"],
+      ["Entrenador", "Manuel Pellegrini"]
+    ],
+    "sources": [
+      ["ESPN", "https://espndeportes.espn.com/futbol/reporte/_/juegoId/632712"],
+      ["Real Betis", "https://realbetisbalompie.es/club/la-historia"]
+    ]
+  }
+]

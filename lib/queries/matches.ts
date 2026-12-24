@@ -112,6 +112,7 @@ export async function listMatches(
 }
 
 export type Player = {
+  personId: string | null
   name: string
   captain: boolean
   onMinute: number | null
@@ -200,7 +201,8 @@ export async function matchDetail(db: Database, slug: string): Promise<MatchDeta
   const lineup = (teamId: string): Player[] =>
     players
       .filter(({ entry }) => entry.teamId === teamId)
-      .map(({ entry: { printedName, captain, onMinute, offMinute, starter }, name }) => ({
+      .map(({ entry: { personId, printedName, captain, onMinute, offMinute, starter }, name }) => ({
+        personId,
         name: name ?? nombreLegible(printedName),
         captain,
         onMinute,

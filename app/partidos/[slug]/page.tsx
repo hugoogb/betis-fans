@@ -67,7 +67,13 @@ function Alineacion({ name, players }: { name: string; players: Player[] }) {
       .filter((player) => player.starter === starter)
       .map((player, i) => (
         <li key={i} className="border-linea border-b py-2">
-          {player.name}
+          {player.personId && (player.starter || player.onMinute !== null) ? (
+            <Link href={`/plantilla/${player.personId}`} className="enlace">
+              {player.name}
+            </Link>
+          ) : (
+            player.name
+          )}
           {player.captain && ' (capitán)'}
           <span className="text-tinta-suave cifras">
             {player.onMinute !== null && ` entró en el ${minuto(player.onMinute, null)}`}
