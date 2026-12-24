@@ -37,4 +37,9 @@ jobs:
           pnpm db:migrate
           pnpm db:import
           pnpm db:import
+      - run: pnpm format:check
       - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+        env:
+          DATABASE_URL: postgresql://betisfans:betisfans_ci@127.0.0.1:5432/betisfans

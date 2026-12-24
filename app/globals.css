@@ -1,1 +1,109 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-fondo: #f4f8f4;
+  --color-superficie: #ffffff;
+  --color-tinta: #12261d;
+  --color-tinta-suave: #4a6155;
+  --color-linea: #cfdcd3;
+  --color-verde: #00843d;
+  --color-verde-hondo: #045a2d;
+  --color-noche: #08231b;
+  --color-albero: #e0a52e;
+
+  --font-texto: var(--font-asap), system-ui, sans-serif;
+  --font-display: var(--font-sansita), Georgia, serif;
+
+  --spacing-margen: clamp(18px, 5vw, 72px);
+  --breakpoint-md: 820px;
+}
+
+@layer base {
+  html {
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font: 400 17px/1.55 var(--font-texto);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.3rem, 6vw, 4rem);
+  }
+
+  h2 {
+    font-size: clamp(1.55rem, 3.4vw, 2.2rem);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-verde-hondo);
+    outline-offset: 3px;
+  }
+
+  .sobre-noche :focus-visible {
+    outline-color: var(--color-albero);
+  }
+
+  .sobre-verde :focus-visible,
+  .sobre-verde:focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@utility enlace {
+  color: var(--color-verde-hondo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+@utility cifras {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Muescas redondas arriba y abajo, en el corte entre los dos trozos de la entrada. */
+.entrada-cuerpo {
+  mask:
+    radial-gradient(circle 11px at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.entrada-talon {
+  mask:
+    radial-gradient(circle 11px at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+/* La pancarta sin efecto: siete franjas en vertical y trece en horizontal. */
+.pancarta {
+  --franja: calc(100% / 7);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-verde) 0 var(--franja),
+    #fbfdfb var(--franja) calc(2 * var(--franja))
+  );
+}
+
+@media (orientation: landscape) {
+  .pancarta {
+    --franja: calc(100% / 13);
+  }
+}

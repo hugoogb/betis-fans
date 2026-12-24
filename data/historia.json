@@ -1,0 +1,97 @@
+{
+  "source": ["Real Betis, La historia", "https://realbetisbalompie.es/club/la-historia"],
+  "entries": [
+    {
+      "year": "1907",
+      "title": "Nace el Sevilla Balompié",
+      "text": "Lo funda un grupo de estudiantes de la Escuela Politécnica, en la calle Cervantes. Los primeros meses se llamó España Balompié."
+    },
+    {
+      "year": "1914",
+      "title": "La fusión",
+      "text": "En diciembre, el Sevilla Balompié y el Betis Foot-ball Club aprueban unirse. En agosto de 1915 el gobernador civil autoriza el nombre de Real Betis Balompié."
+    },
+    {
+      "year": "1931",
+      "title": "Primera final de Copa",
+      "text": "Es el primer equipo del sur que llega a la final de la Copa de España."
+    },
+    {
+      "year": "1932",
+      "title": "Ascenso a Primera",
+      "text": "El 3 de abril gana la Segunda División. Es el primer club andaluz que sube a Primera."
+    },
+    {
+      "year": "1935",
+      "title": "Campeón de Liga",
+      "text": "El 28 de abril gana 0-5 en Santander con Patrick O'Connell en el banquillo.",
+      "link": ["/vitrina/1935", "Ver el trofeo"]
+    },
+    {
+      "year": "1947",
+      "title": "A Tercera",
+      "text": "El 13 de abril pierde en Santander, donde había ganado la Liga, y baja a Tercera. Pasará allí siete años."
+    },
+    {
+      "year": "1954",
+      "title": "Vuelta a Segunda",
+      "text": "De aquellos años quedan las «marchas verdes» en los desplazamientos y el «¡Viva er Beti manque pierda!»."
+    },
+    {
+      "year": "1958",
+      "title": "Vuelta a Primera",
+      "text": "Con Benito Villamarín de presidente, regresa quince años después y gana 2-4 en el primer partido oficial del nuevo campo del Sevilla."
+    },
+    {
+      "year": "1977",
+      "title": "Primera Copa del Rey",
+      "text": "El 25 de junio gana la final al Athletic en los penaltis.",
+      "link": ["/vitrina/1977", "Ver el trofeo"]
+    },
+    {
+      "year": "1992",
+      "title": "Sociedad anónima",
+      "text": "Los aficionados aportan 400 millones de pesetas en poco más de tres meses. No basta, y Manuel Ruiz de Lopera se hace con el control."
+    },
+    {
+      "year": "1997",
+      "title": "Final de Copa",
+      "text": "Pierde ante el Barcelona en la prórroga, con goles béticos de Alfonso y Finidi."
+    },
+    {
+      "year": "2005",
+      "title": "Copa y Liga de Campeones",
+      "text": "Gana la Copa a Osasuna, acaba cuarto en Liga y es el primer equipo andaluz en la Liga de Campeones.",
+      "link": ["/vitrina/2005", "Ver el trofeo"]
+    },
+    {
+      "year": "2009",
+      "title": "El 15-J",
+      "text": "Quince días después de bajar a Segunda, más de 65.000 béticos se manifiestan para pedir un cambio en el club."
+    },
+    {
+      "year": "2015",
+      "title": "Campeón de Segunda",
+      "text": "Vuelve a Primera con 84 puntos.",
+      "link": ["/temporadas/2014-15", "Ver la temporada"]
+    },
+    {
+      "year": "2022",
+      "title": "Tercera Copa",
+      "text": "El 23 de abril gana la final al Valencia en La Cartuja, en los penaltis.",
+      "link": ["/copa-2022", "Ver los ocho partidos"]
+    },
+    {
+      "year": "2025",
+      "title": "Primera final europea",
+      "text": "El 28 de mayo pierde la final de la Conference League en Breslavia. Ese verano se muda a La Cartuja por las obras del Villamarín.",
+      "link": ["/partidos/2024-25-conference-league-final-betis-chelsea", "Ver la final"]
+    },
+    {
+      "year": "2026",
+      "title": "Otra vez en la Liga de Campeones",
+      "text": "Termina quinto en Liga y se clasifica por primera vez desde la temporada 2005-06.",
+      "link": ["/temporadas/2025-26", "Ver la temporada"]
+    }
+  ]
+}

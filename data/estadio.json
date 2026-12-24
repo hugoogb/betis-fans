@@ -1,0 +1,61 @@
+{
+  "villamarin": [
+    {
+      "year": "1929",
+      "text": "Se inaugura el 17 de marzo como Estadio de la Exposición, con un España-Portugal. Caben 18.000 espectadores.",
+      "source": 0
+    },
+    {
+      "year": "1936",
+      "text": "El 16 de julio se firma la primera cesión al Betis. Dos días después estalla la guerra y el campo pasa a uso militar.",
+      "source": 0
+    },
+    {
+      "year": "1939",
+      "text": "El 12 de marzo el Betis juega su primer partido allí como local estable: 1-0 al Sevilla, gol de Paquirri.",
+      "source": 0
+    },
+    {
+      "year": "1961",
+      "text": "El club compra el estadio al Ayuntamiento por 14 millones de pesetas y le da el nombre de su presidente, Benito Villamarín.",
+      "source": 0
+    },
+    {
+      "year": "1982",
+      "text": "Se reforma para el Mundial y llega a 48.500 espectadores.",
+      "source": 0
+    },
+    { "year": "1983", "text": "El 21 de diciembre España gana aquí 12-1 a Malta.", "source": 0 },
+    {
+      "year": "1997",
+      "text": "Pasa a llamarse Manuel Ruiz de Lopera. Recupera el nombre de Benito Villamarín en 2010.",
+      "source": 0
+    },
+    {
+      "year": "2017",
+      "text": "Se inaugura el nuevo Gol Sur. El estadio queda en 60.721 espectadores.",
+      "source": 1
+    },
+    {
+      "year": "2025",
+      "text": "El 9 de septiembre empieza la demolición de Preferencia, la grada más antigua. El Betis juega ya en La Cartuja.",
+      "source": 1
+    }
+  ],
+  "regreso": {
+    "asOf": "2026-12-10",
+    "text": "El plan del club es volver en la temporada 2029-30. El presidente lo dijo en la junta de accionistas de diciembre de 2026, con la firma de las obras prevista para marzo de 2027. Antes se había hablado de 2028-29.",
+    "source": 2
+  },
+  "sources": [
+    [
+      "LaLiga, Historia del Benito Villamarín",
+      "https://www.laliga.com/noticias/historia-benito-villamarin-estadio-real-betis"
+    ],
+    ["Real Betis, La historia", "https://realbetisbalompie.es/club/la-historia"],
+    [
+      "Flashscore, El Betis pone fecha a su regreso",
+      "https://www.flashscore.es/noticias/futbol-laliga-ea-sports-el-betis-pone-fecha-a-su-regreso-a-un-villamarin-multimillonario/K0HCIfCj/"
+    ]
+  ]
+}

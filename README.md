@@ -2,7 +2,7 @@
 
 Unofficial fan project about Real Betis Balompié. Not affiliated with or endorsed by the club or LaLiga.
 
-Status: early development. The look is explored in `prototype/`, which is throwaway code.
+Status: first full version, not deployed yet. `prototype/` is throwaway code kept as a reference for the look.
 
 ## Develop
 
@@ -32,3 +32,15 @@ and never deletes matches. The match files in `data/openfootball/` come from
 
 Before a commit: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`. Tests need neither Docker nor
 the network.
+
+Browser tests need a migrated and imported database in `DATABASE_URL`, and a build:
+
+```bash
+pnpm exec playwright install chromium
+pnpm build && DATABASE_URL=postgresql://betisfans:betisfans_dev@127.0.0.1:5447/betisfans pnpm test:e2e
+```
+
+### Content written by hand
+
+`data/trophies.json`, `data/historia.json` and `data/estadio.json` hold texts with their source links. The stadium
+return date in `data/estadio.json` goes stale: update `text` and `asOf` together.
