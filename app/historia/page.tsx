@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Historia' }
 
 export default function HistoriaPage() {
   return (
-    <Pagina titulo="Historia" intro="Del patio de una escuela a la Liga de Campeones.">
+    <Pagina titulo="Historia" intro="Del Sevilla Balompié de 1907 a la Liga de Campeones de hoy.">
       <ol className="mt-10">
         {historia.entries.map(({ year, title, text, link }) => (
           <li

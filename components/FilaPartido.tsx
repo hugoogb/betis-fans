@@ -5,14 +5,17 @@ import { Marcador } from './Marcador'
 
 const peso = (id: string) => (id === 'betis' ? 'font-bold' : '')
 
-export function FilaPartido({ row }: { row: MatchRow }) {
+// La versión compacta pone la fecha encima de los equipos también en pantallas anchas.
+export function FilaPartido({ row, compacta }: { row: MatchRow; compacta?: boolean }) {
   return (
     <li className="border-linea border-b">
       <Link
         href={`/partidos/${row.slug}`}
-        className="hover:bg-superficie grid grid-cols-[1fr_auto_1fr] items-center gap-x-3 gap-y-1 py-3 md:grid-cols-[7rem_15rem_1fr_auto_1fr] md:gap-x-5"
+        className={`hover:bg-superficie grid grid-cols-[1fr_auto_1fr] items-center gap-x-3 gap-y-1 py-3 ${compacta ? '' : 'md:grid-cols-[7rem_15rem_1fr_auto_1fr] md:gap-x-5'}`}
       >
-        <span className="text-tinta-suave col-span-3 flex flex-wrap gap-x-3 text-[0.92rem] md:contents">
+        <span
+          className={`text-tinta-suave col-span-3 flex flex-wrap gap-x-3 text-[0.92rem] ${compacta ? '' : 'md:contents'}`}
+        >
           <span className="cifras">{row.date ? fechaCorta(row.date) : 'Sin fecha'}</span>{' '}
           <span>
             {row.competition}, {nombreFase(row.phase, row.matchday).toLowerCase()}
@@ -35,11 +38,11 @@ export function FilaPartido({ row }: { row: MatchRow }) {
   )
 }
 
-export function ListaPartidos({ rows }: { rows: MatchRow[] }) {
+export function ListaPartidos({ rows, compacta }: { rows: MatchRow[]; compacta?: boolean }) {
   return (
     <ol className="border-linea mt-5 border-t">
       {rows.map((row) => (
-        <FilaPartido key={row.slug} row={row} />
+        <FilaPartido key={row.slug} row={row} compacta={compacta} />
       ))}
     </ol>
   )

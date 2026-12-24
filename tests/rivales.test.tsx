@@ -10,7 +10,6 @@ vi.mock('@/lib/db', () => ({
   },
 }))
 
-import PartidosPage from '@/app/partidos/page'
 import CopaPage from '@/app/copa-2022/page'
 import RivalPage from '@/app/rivales/[id]/page'
 import RivalesPage from '@/app/rivales/page'

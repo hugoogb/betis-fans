@@ -5,7 +5,7 @@ const TEAMS = 20
 
 export function BarrasTemporadas({ rows }: { rows: SeasonRow[] }) {
   return (
-    <ol className="flex h-80 items-stretch gap-1 overflow-x-auto pt-1 pb-3 md:h-96 md:gap-2">
+    <ol className="relative flex h-80 items-stretch gap-1 overflow-x-auto pt-1 pb-3 md:h-96 md:gap-2">
       {rows.map(({ label, competitionId, position, points }) => {
         const second = competitionId === 'segunda'
         const height = second ? 1 : TEAMS + 1 - position
@@ -13,12 +13,20 @@ export function BarrasTemporadas({ rows }: { rows: SeasonRow[] }) {
           <li key={label} className="min-w-12 flex-1">
             <Link
               href={`/temporadas/${label}`}
-              aria-label={`${label}: ${position}.º en ${second ? 'Segunda' : 'Primera'}, ${points} puntos`}
               className="group flex h-full flex-col text-center outline-offset-[-3px]"
             >
               <span className="flex min-h-0 flex-1 flex-col justify-end">
                 <span className="font-display cifras text-xl font-black">
-                  {second ? <span className="font-texto text-sm">Segunda</span> : `${position}.º`}
+                  {second && (
+                    <span className="font-texto block text-xs leading-none tracking-tight">
+                      Segunda
+                    </span>
+                  )}
+                  {position}.º
+                  <span className="sr-only">
+                    {' '}
+                    en {second ? 'Segunda' : 'Primera'}, {points} puntos, temporada{' '}
+                  </span>
                 </span>
                 <span
                   className={

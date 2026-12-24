@@ -16,7 +16,8 @@ export function MarcoTabla({ nombre, children }: MarcoProps) {
 
 const COLUMNAS = ['Puntos', 'Jugados', 'Ganados', 'Empatados', 'Perdidos', 'A favor', 'En contra']
 
-export function Tabla({ rows }: { rows: TableRow[] }) {
+// La corta se queda en puntos y partidos jugados.
+export function Tabla({ rows, corta }: { rows: TableRow[]; corta?: boolean }) {
   return (
     <MarcoTabla nombre="Clasificación">
       <thead className="text-tinta-suave text-[0.92rem]">
@@ -25,7 +26,7 @@ export function Tabla({ rows }: { rows: TableRow[] }) {
           <th scope="col" className="text-left">
             Equipo
           </th>
-          {COLUMNAS.map((name) => (
+          {(corta ? COLUMNAS.slice(0, 2) : COLUMNAS).map((name) => (
             <th key={name} scope="col">
               {name}
             </th>
@@ -47,11 +48,15 @@ export function Tabla({ rows }: { rows: TableRow[] }) {
               </th>
               <td className="font-bold">{row.points}</td>
               <td>{row.played}</td>
-              <td>{row.won}</td>
-              <td>{row.drawn}</td>
-              <td>{row.lost}</td>
-              <td>{row.goalsFor}</td>
-              <td>{row.goalsAgainst}</td>
+              {!corta && (
+                <>
+                  <td>{row.won}</td>
+                  <td>{row.drawn}</td>
+                  <td>{row.lost}</td>
+                  <td>{row.goalsFor}</td>
+                  <td>{row.goalsAgainst}</td>
+                </>
+              )}
             </tr>
           )
         })}

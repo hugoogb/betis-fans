@@ -78,3 +78,32 @@
 @utility cifras {
   font-variant-numeric: tabular-nums;
 }
+
+/* Muescas redondas arriba y abajo, en el corte entre los dos trozos de la entrada. */
+.entrada-cuerpo {
+  mask:
+    radial-gradient(circle 11px at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.entrada-talon {
+  mask:
+    radial-gradient(circle 11px at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+/* La pancarta sin efecto: siete franjas en vertical y trece en horizontal. */
+.pancarta {
+  --franja: calc(100% / 7);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-verde) 0 var(--franja),
+    #fbfdfb var(--franja) calc(2 * var(--franja))
+  );
+}
+
+@media (orientation: landscape) {
+  .pancarta {
+    --franja: calc(100% / 13);
+  }
+}

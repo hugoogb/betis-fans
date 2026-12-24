@@ -10,7 +10,6 @@ vi.mock('@/lib/db', () => ({
   },
 }))
 
-import PartidosPage from '@/app/partidos/page'
 import TemporadaPage from '@/app/temporadas/[label]/page'
 import TemporadasPage from '@/app/temporadas/page'
 
@@ -22,8 +21,8 @@ const page = (label: string) => renderPage(TemporadaPage({ params: Promise.resol
 
 test('la gráfica y su tabla', async () => {
   const html = await renderPage(TemporadasPage())
-  expect(html).toContain('2021-22: 5.º en Primera, 65 puntos')
-  expect(html).toContain('2014-15: 1.º en Segunda, 84 puntos')
+  expect(textOf(html)).toContain('5.º en Primera, 65 puntos, temporada 2021-22')
+  expect(textOf(html)).toContain('1.º en Segunda, 84 puntos, temporada 2014-15')
   const links = [...html.matchAll(/href="\/temporadas\/([\d-]+)"/g)].map((found) => found[1])
   expect(links).toHaveLength(28)
   expect([links[0], links[14]]).toEqual(['2012-13', '2025-26'])
