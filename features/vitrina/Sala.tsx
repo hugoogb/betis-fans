@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { letra } from '../letra'
 import type { Escena } from './escena'
 
 type Props = { trophies: { year: string; title: string }[] }
@@ -31,10 +32,9 @@ export function Sala({ trophies }: Props) {
     canvas.addEventListener('webglcontextlost', fail)
 
     const start = async () => {
-      const font = getComputedStyle(document.documentElement).getPropertyValue('--font-sansita')
-      const [{ createEscena }] = await Promise.all([
+      const [{ createEscena }, font] = await Promise.all([
         import('./escena'),
-        document.fonts.load(`900 100px ${font}`, '1935'),
+        letra(trophies.map((trophy) => trophy.year).join('')),
       ])
       if (stopped) return
       escena.current = createEscena(canvas, {
@@ -46,7 +46,10 @@ export function Sala({ trophies }: Props) {
       escena.current.select(shown.current)
       setState('lista')
     }
-    start().catch(fail)
+    start().catch((error) => {
+      console.error(error)
+      fail()
+    })
 
     return () => {
       stopped = true
@@ -110,7 +113,7 @@ export function Sala({ trophies }: Props) {
                 href={path(year)}
                 scroll={false}
                 aria-current={i === selected ? 'page' : undefined}
-                className="font-display aria-[current=page]:bg-albero flex min-h-12 items-center rounded-[4px] bg-[#051a13] px-2.5 text-xl font-black hover:bg-[#0d4632] aria-[current=page]:text-[#1d1403] sm:px-4"
+                className="font-display aria-[current=page]:bg-albero flex min-h-12 items-center rounded-[4px] bg-[#051a13] px-2.5 text-lg font-black hover:bg-[#0d4632] aria-[current=page]:text-[#1d1403] sm:px-4 sm:text-xl"
               >
                 {year}
                 <span className="sr-only">: {title}</span>

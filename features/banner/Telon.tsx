@@ -1,11 +1,10 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode } from 'react'
+import { letra } from '../letra'
 import { createTela } from './tela'
 
 type Props = { entrada: ReactNode; children: ReactNode }
-
-const FONT = '--font-sansita'
 
 // La pancarta tapa a `children` hasta que se baja por la página.
 export function Telon({ entrada, children }: Props) {
@@ -17,7 +16,6 @@ export function Telon({ entrada, children }: Props) {
 
   useEffect(() => {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const font = getComputedStyle(document.documentElement).getPropertyValue(FONT)
     const canvas = document.createElement('canvas')
     canvas.className = 'pointer-events-none absolute inset-0 size-full'
     canvas.setAttribute('aria-hidden', 'true')
@@ -82,7 +80,7 @@ export function Telon({ entrada, children }: Props) {
     box.addEventListener('pointermove', point)
     canvas.addEventListener('webglcontextlost', lost)
 
-    document.fonts.load(`900 100px ${font}`, 'manquepierda').then(() => {
+    letra('manquepierda').then((font) => {
       if (stopped) return
       fallback.after(canvas)
       tela = createTela(canvas, font, still)

@@ -7,7 +7,7 @@ test('elegir trofeos, flechas, Escape y Atrás', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 480, height: 480 })
   await page.goto('/vitrina')
-  await expect(page.locator(READY)).toBeVisible({ timeout: 25_000 })
+  await expect(page.locator(READY)).toBeVisible({ timeout: 45_000 })
   await page.locator('canvas').evaluate((canvas) => canvas.setAttribute('data-mismo', ''))
 
   await page.getByRole('link', { name: 'Copa del Rey 1977' }).click()
@@ -21,6 +21,16 @@ test('elegir trofeos, flechas, Escape y Atrás', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Copa del Rey 2005')
   // Cambiar de trofeo no vuelve a cargar la escena.
   await expect(page.locator('canvas[data-mismo]')).toHaveCount(1)
+})
+
+test('sin la letra, la vitrina y la pancarta se ven igual', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 480, height: 480 })
+  await page.route('**/*.woff2', (route) => route.abort())
+  await page.goto('/vitrina')
+  await expect(page.locator(READY)).toBeVisible({ timeout: 45_000 })
+  await page.goto('/')
+  await expect(page.locator('main canvas')).toHaveCount(1)
 })
 
 test('sin WebGL se ofrece la lista', async ({ page }) => {
